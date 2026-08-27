@@ -407,15 +407,23 @@ h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.0
 .footer-mail { color: var(--txt-2); text-decoration: none; transition: color 0.2s; }
 .footer-mail:hover { color: var(--txt); }
 
+/* Three columns rather than space-between: the copyright and the tagline are
+   different lengths, so space-between left the nav visibly off-centre. Equal
+   1fr side columns centre the nav against the page, not against its siblings. */
 .footer {
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 16px;
   border-top: 1px solid var(--line); padding: 26px clamp(20px, 6vw, 88px);
-  font-family: var(--mono); font-size: 11.5px; color: var(--txt-3); flex-wrap: wrap;
+  font-family: var(--mono); font-size: 11.5px; color: var(--txt-3);
 }
-.footer nav { display: flex; gap: 20px; }
+.footer nav { display: flex; gap: 20px; justify-content: center; }
 .footer a { color: var(--txt-2); text-decoration: none; }
 .footer a:hover { color: var(--txt); }
-.foot-sig { color: var(--txt-3); letter-spacing: 0.06em; }
+.foot-sig {
+  justify-self: end; text-align: right;
+  color: var(--txt-3); letter-spacing: 0.06em;
+}
 
 /* ---------- social ----------
    Two surfaces, one set of links. In the footer each button is its own glass
@@ -434,11 +442,13 @@ h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.0
 
 .social-dock {
   /* Below the nav (50) and its dropdown (60) on purpose — an open mobile menu
-     reaches down the right-hand side and must win the corner. */
+     reaches down the right-hand side and must win the corner.
+
+     No .glass here: each button is its own frosted surface (same as the footer
+     row), so the container is layout only. */
   position: fixed; z-index: 45;
   right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px);
-  display: flex; flex-direction: column; gap: 4px;
-  padding: 6px; border-radius: 18px;
+  display: flex; flex-direction: column; gap: 8px;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 /* Set by interactions.tsx while the footer is in view. */
@@ -446,13 +456,13 @@ h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.0
   opacity: 0; transform: translateY(10px) scale(0.96); pointer-events: none;
 }
 .dock-btn {
-  width: 44px; height: 44px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  color: var(--txt-2); background: transparent;
-  transition: color 0.18s ease, background 0.18s ease;
+  color: var(--txt-2);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 .dock-btn svg { width: 18px; height: 18px; }
-.dock-btn:hover { color: var(--txt); background: rgba(255, 255, 255, 0.06); }
+.dock-btn:hover { color: var(--txt); transform: translateY(-2px); }
 
 /* An outline, not the cyan box-shadow ring used on .waitlist-input: these sit
    on .glass, and the forced-colors block below zeroes box-shadow on .glass —
@@ -531,8 +541,15 @@ h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.0
      against the wrapped email address. */
   .social-row { margin-left: 0; width: 100%; }
 
-  .footer { gap: 4px; padding: 18px clamp(20px, 6vw, 88px); }
-  .social-dock { right: 12px; bottom: 12px; gap: 2px; padding: 4px; }
+  /* One column: three grid columns at phone width squeeze the nav to a
+     two-per-line wrap. Stacked and left-aligned reads cleanly instead. */
+  .footer {
+    grid-template-columns: 1fr; gap: 4px;
+    padding: 18px clamp(20px, 6vw, 88px);
+  }
+  .footer nav { justify-content: flex-start; }
+  .foot-sig { justify-self: start; text-align: left; }
+  .social-dock { right: 12px; bottom: 12px; gap: 6px; }
   .dock-btn { width: 40px; height: 40px; }
 
   /* Fewer blur pixels per frame — a phone GPU composites this on every scroll
@@ -552,7 +569,7 @@ h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.0
   .orb { animation: none; }
   .step-n { animation: none; }
   .social-btn, .dock-btn, .social-dock { transition: none; }
-  .social-btn:hover { transform: none; }
+  .social-btn:hover, .dock-btn:hover { transform: none; }
   .social-dock.dock-hidden { transform: none; }
   html { scroll-behavior: auto; }
 }

@@ -418,6 +418,9 @@ export default function Home() {
               github
             </a>
             <a href="/cookies">cookies</a>
+            <a href="https://drive.google.com/drive/folders/18C6fGByZtw_a94sECko-e4sZ7bYu1vX7?usp=sharing" target="_blank" rel="noopener noreferrer">
+              media kit
+            </a>
           </nav>
           <span className="foot-sig">signal / noise — proofs over promises</span>
         </footer>

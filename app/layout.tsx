@@ -104,7 +104,7 @@ const jsonLd = {
       // Every profile the project controls, so search engines resolve them to
       // this one entity. Shares its source with the footer and the dock —
       // see SOCIAL in ./site.
-      sameAs: [SOCIAL.x, SOCIAL.discord, SOCIAL.github],
+      sameAs: [SOCIAL.x, SOCIAL.discord, SOCIAL.github, SOCIAL.linkedin],
     },
     {
       "@type": "WebSite",

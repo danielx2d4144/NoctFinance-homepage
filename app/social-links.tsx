@@ -1,5 +1,5 @@
 import { SOCIAL } from "./site";
-import { DiscordIcon, XIcon } from "./social-icons";
+import { DiscordIcon, LinkedInIcon, XIcon } from "./social-icons";
 
 /**
  * The community channels, declared once and rendered in two places — the footer
@@ -9,6 +9,7 @@ import { DiscordIcon, XIcon } from "./social-icons";
 export const SOCIAL_LINKS = [
   { href: SOCIAL.x, label: "NoctFinance on X", Icon: XIcon },
   { href: SOCIAL.discord, label: "NoctFinance on Discord", Icon: DiscordIcon },
+  { href: SOCIAL.linkedin, label: "NoctFinance on LinkedIn", Icon: LinkedInIcon },
 ] as const;
 
 /**

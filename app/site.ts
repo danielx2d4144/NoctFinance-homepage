@@ -29,7 +29,8 @@ export const SITE_NAME = "NoctFinance";
 export const SOCIAL = {
   x: "https://x.com/Noct_finance",
   discord: "https://discord.gg/6qHtgYF33m",
-  github: "https://github.com/danielx2d4144/zenfinance_privacy",
+  github: "https://github.com/NoctFinance",
+  linkedin: "https://www.linkedin.com/company/noctfinance/",
 } as const;
 
 /** Bare handle, with the @ — what `twitter:site` and `twitter:creator` want. */
