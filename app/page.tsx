@@ -4,7 +4,8 @@ import { WaitlistForm } from "./waitlist-form";
 import { BrandWordmark } from "./brand-wordmark";
 import { SocialLinks } from "./social-links";
 import { SocialDock } from "./social-dock";
-import { Explainer } from "./explainer";
+import { LoanScenes } from "./loan-scenes";
+import { BoundaryDiagram } from "./boundary-diagram";
 import { CONTACT_EMAIL, VELA_DOCS } from "./site";
 
 const NAV_LINKS = [
@@ -156,51 +157,9 @@ export default function Home() {
           </dl>
         </section>
 
-        {/* how privacy works */}
-        <section className="section" id="privacy">
-          <div className="split">
-            <div className="reveal">
-              <h2>
-                Private inside.
-                <br />
-                Settled in public.
-              </h2>
-              <p className="body">
-                Requests are encrypted on your device and executed inside an AWS Nitro
-                Enclave. The enclave signs each result, and smart contracts verify that
-                signature before anything settles.
-              </p>
-            </div>
-            <div className="visibility glass reveal">
-              <dl className="vis">
-                <div className="vis-row vis-private">
-                  <dt>Private</dt>
-                  <dd>
-                    Positions, balances, debt, collateral and health. Held encrypted
-                    inside the enclave.
-                  </dd>
-                </div>
-                <div className="vis-row vis-public">
-                  <dt>Public</dt>
-                  <dd>
-                    Deposits and withdrawals: token, amount and timing, where funds cross
-                    into Vela.
-                  </dd>
-                </div>
-                <div className="vis-row vis-reveal">
-                  <dt>Revealable</dt>
-                  <dd>
-                    One named account, read-only, to an allowlisted authority. Never a
-                    bulk export.
-                  </dd>
-                </div>
-              </dl>
-              <p className="vis-foot">
-                No public link between your wallet and Noct activity; amounts are visible
-                where funds cross into Vela.
-              </p>
-            </div>
-          </div>
+        {/* how privacy works — one picture, one switch; fits a single screen */}
+        <section className="section section-fit" id="privacy">
+          <BoundaryDiagram title="Private inside. Settled in public." />
         </section>
 
         {/* spec sheet */}
@@ -280,16 +239,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* how it works — one loan, step by step */}
-        <section className="section" id="how">
-          <h2 className="reveal">Follow one loan.</h2>
-          <p className="body reveal">
-            What you do, what happens inside the enclave, and what anyone watching the
-            chain can see, at each step.
-          </p>
-          <div className="reveal">
-            <Explainer />
-          </div>
+        {/* how it works — one loan, five animated scenes; fits a single screen */}
+        <section className="section section-fit" id="how">
+          <LoanScenes title="Follow one loan." />
         </section>
 
         {/* faq */}
