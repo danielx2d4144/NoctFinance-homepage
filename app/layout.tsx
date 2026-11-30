@@ -23,19 +23,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Kept under ~60 characters so Google shows it whole, and keyword-first
   // because nobody is searching the brand name yet.
-  title: "Private on-chain lending, ZK-verified — NoctFinance",
+  title: "Confidential on-chain lending with compliance reveal — NoctFinance",
   description:
-    "A privacy-preserving money market. Lend and borrow on-chain — zero-knowledge proofs verify every position without revealing it.",
+    "A confidential money market built on Vela by Horizen Labs. Positions stay encrypted inside a hardware enclave, with a bounded reveal for authorized review.",
   applicationName: SITE_NAME,
   keywords: [
     "private lending protocol",
     "privacy-preserving DeFi",
-    "zero-knowledge lending",
-    "shielded money market",
-    "ZK borrow and lend",
+    "confidential lending",
+    "private DeFi on Base",
+    "selective disclosure",
+    "TEE lending",
     "private borrowing crypto",
     "confidential DeFi positions",
-    "ERC-4337 lending",
   ],
   alternates: {
     canonical: "/",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NoctFinance — the quiet money market",
     description:
-      "Lend and borrow on-chain — without broadcasting your balance sheet. ZK-verified, private by construction.",
+      "Lend and borrow on-chain, without broadcasting your balance sheet. Confidential by default, with a bounded compliance reveal. Built on Vela.",
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NoctFinance — the quiet money market",
     description:
-      "Lend and borrow on-chain — without broadcasting your balance sheet. ZK-verified, private by construction.",
+      "Lend and borrow on-chain, without broadcasting your balance sheet. Confidential by default, with a bounded compliance reveal. Built on Vela.",
     site: X_HANDLE,
     creator: X_HANDLE,
   },
@@ -100,11 +100,12 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       description:
-        "A privacy-preserving money market. Lend and borrow on-chain while zero-knowledge proofs verify every position without revealing it.",
+        "A confidential money market built on Vela by Horizen Labs. Positions stay encrypted inside a hardware enclave, with a bounded reveal for authorized review.",
       // Every profile the project controls, so search engines resolve them to
       // this one entity. Shares its source with the footer and the dock —
-      // see SOCIAL in ./site.
-      sameAs: [SOCIAL.x, SOCIAL.discord, SOCIAL.github, SOCIAL.linkedin],
+      // see SOCIAL in ./site. GitHub is left out on purpose: the public org
+      // still holds the retired zero-knowledge design.
+      sameAs: [SOCIAL.x, SOCIAL.discord, SOCIAL.linkedin],
     },
     {
       "@type": "WebSite",

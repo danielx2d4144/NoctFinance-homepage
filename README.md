@@ -1,14 +1,18 @@
 # NoctFinance — homepage
 
-The public homepage for NoctFinance, a privacy-preserving lending protocol.
-The protocol itself lives in a [separate repo](https://github.com/danielx2d4144/zenfinance_privacy)
-— still under its pre-rebrand slug; GitHub will redirect it once renamed.
+The public homepage for NoctFinance, a confidential money market with a bounded
+compliance reveal, built on [Vela](https://docs.horizen.io/vela/introduction/)
+by Horizen Labs. Positions are processed inside an AWS Nitro Enclave; the
+protocol no longer uses zero-knowledge proofs. The protocol repo is private.
 
 - **Stack:** Next.js (App Router, SSR) + hand-rolled CSS/JS — zero runtime dependencies
   beyond React. Fully server-rendered for SEO; all animation is a client-side
   enhancement that respects `prefers-reduced-motion` and degrades gracefully without JS.
-- **Design system:** "Signal / Noise" — graphite monochrome, one surgical cyan→lime
-  gradient, engineering grid, mono/terminal credibility.
+- **Design system:** black and green night. Near-black ground, a deep-green horizon
+  glow, a slow drifting starfield, one cyan→lime brand gradient used on buttons and
+  edges (never as text fill), frosted glass panels, mono only for data.
+- **Copy rule:** claims on the page come from a code-verified fact sheet. Do not add
+  a test count, the word "audited", "partner", or "fully private" without a source.
 - **Deploy:** Vercel. Import this repo, framework preset **Next.js**. One env var
   is required for the waitlist to store anything — see below.
 
@@ -53,10 +57,11 @@ invisible in a light-mode tab strip, so the tile bakes in the dark background.
 **`metadata.icons` must stay absent from `app/layout.tsx`** — setting it silently
 overrides the `app/icon.*` file convention and these never ship.
 
-Outbound links have one source: `SOCIAL`, `X_HANDLE`, and `CONTACT_EMAIL` in
-`app/site.ts`. They feed the footer row, the fixed dock, the JSON-LD `sameAs`,
-and the `twitter:site` / `twitter:creator` tags. Change a URL there and nowhere
-else.
+Outbound links have one source: `SOCIAL`, `X_HANDLE`, `CONTACT_EMAIL` and
+`VELA_DOCS` in `app/site.ts`. They feed the footer row, the nav, the JSON-LD
+`sameAs`, and the `twitter:site` / `twitter:creator` tags. Change a URL there
+and nowhere else. `SOCIAL.github` still points at the old ZK-era org, so it is
+neither rendered nor listed in `sameAs`.
 
 ## Waitlist
 

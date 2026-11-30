@@ -37,3 +37,10 @@ export const SOCIAL = {
 export const X_HANDLE = "@Noct_finance";
 
 export const CONTACT_EMAIL = "team@noctfinance.xyz";
+
+/**
+ * Where "How Vela works" and the nav's docs link point. NoctFinance's own
+ * protocol repo is private and the public GitHub org still holds the old
+ * zero-knowledge design, so visitors are sent to the platform docs instead.
+ */
+export const VELA_DOCS = "https://docs.horizen.io/vela/introduction/";

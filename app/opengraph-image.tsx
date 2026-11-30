@@ -18,9 +18,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0b",
+          background: "#050706",
           backgroundImage:
-            "radial-gradient(1000px 500px at 15% -10%, rgba(34,211,238,0.16), transparent 70%)",
+            "radial-gradient(1100px 420px at 50% 112%, rgba(52,211,120,0.2), transparent 70%)",
           padding: "72px 80px",
         }}
       >
@@ -39,15 +39,6 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-          <div
-            style={{
-              fontSize: 26,
-              color: "#22d3ee",
-              letterSpacing: 3,
-            }}
-          >
-            // PRIVACY-PRESERVING MONEY MARKET
-          </div>
           <div
             style={{
               display: "flex",
@@ -73,11 +64,11 @@ export default function OpengraphImage() {
             color: "rgba(250,250,250,0.55)",
           }}
         >
-          <div>shielded positions</div>
+          <div>confidential positions</div>
           <div style={{ color: "rgba(250,250,250,0.25)" }}>·</div>
-          <div>zk-verified solvency</div>
+          <div>attested execution</div>
           <div style={{ color: "rgba(250,250,250,0.25)" }}>·</div>
-          <div>in-browser proving</div>
+          <div>built on Vela</div>
         </div>
       </div>
     ),

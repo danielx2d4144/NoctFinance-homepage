@@ -4,43 +4,39 @@ import { WaitlistForm } from "./waitlist-form";
 import { BrandWordmark } from "./brand-wordmark";
 import { SocialLinks } from "./social-links";
 import { SocialDock } from "./social-dock";
-import { CONTACT_EMAIL, SOCIAL } from "./site";
-
-const GITHUB = SOCIAL.github;
+import { Explainer } from "./explainer";
+import { CONTACT_EMAIL, VELA_DOCS } from "./site";
 
 const NAV_LINKS = [
-  { href: "#proof", label: "Proof" },
+  { href: "#privacy", label: "Privacy" },
   { href: "#spec", label: "Protocol" },
   { href: "#how", label: "How it works" },
   { href: "#faq", label: "FAQ" },
-  { href: GITHUB, label: "GitHub", external: true },
+  { href: VELA_DOCS, label: "Vela docs", external: true },
 ];
 
-const TICKER_ITEMS = [
-  "shielded positions",
-  "zk-verified solvency",
-  "0 bytes of position data leaked",
-  "in-browser proving",
-  "agent-native erc-4337",
-  "proofs over promises",
-];
-
+// Compliance leads: it is half of what the product is for, and the first thing
+// an institutional reader looks for.
 const FAQ_ITEMS = [
   {
-    q: "If positions are private, how do you stop bad debt?",
-    a: "Per-user amounts are hidden, but protocol-level totals stay public and every operation carries a zero-knowledge proof that health-factor and liquidity rules hold. The market is auditable; individuals are not.",
-  },
-  {
-    q: "Is this live? What exists today?",
-    a: "The full stack is built and test-covered: 11 contracts (224 passing tests, including solvency invariants), 11 zk circuits with pinned verification keys, in-browser proving, and signature-only recovery. A public testnet demo is the next milestone; mainnet follows a security audit — not before.",
-  },
-  {
     q: "What about compliance?",
-    a: "Privacy is not anonymity from everyone, always. The design supports optional auditor-decryption at deposit time, so users who need a compliance trail can have one — chosen, not imposed.",
+    a: "A bounded reveal exists for authorized review. It covers one named account, is read-only and size-capped, and is available only to an allowlisted authority whose access expires. It is not a bulk export, and it discloses nothing about any other user.",
   },
   {
-    q: "Who can see my balance?",
-    a: "You. Your balance lives as encrypted notes only your keys can open. The protocol sees commitments; explorers see proofs; your counterparties see a solvent market.",
+    q: "If positions are private, how do you stop bad debt?",
+    a: "Every operation is health-checked inside the enclave before it is approved. Borrows must be overcollateralized, stale prices are rejected, and liquidations run in two steps with pre-funded liquidators, so there are no flash loans.",
+  },
+  {
+    q: "What is visible on-chain?",
+    a: "There is no public link between your wallet and Noct activity; amounts are visible where funds cross into Vela. Positions, balances, debt and collateral are not published.",
+  },
+  {
+    q: "What do I have to trust?",
+    a: "AWS, whose Nitro hardware isolates the enclave. Horizen Labs, which operates the Vela platform. DIA, the price source. Attestation proves which code ran on genuine hardware. It does not prove the code is free of bugs, and no independent audit has been completed yet.",
+  },
+  {
+    q: "Is this live?",
+    a: "The contracts are deployed on Base Sepolia. The app joins Vela's testnet once the Vela team deploys it. There is no date yet, and no independent audit has been completed.",
   },
 ];
 
@@ -60,7 +56,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 export default function Home() {
   return (
     <>
-      {/* ambient wash — gives the glass blur something to bend */}
+      {/* night sky — stars, moon glow and horizon aurora, fixed behind everything */}
       <div className="ambient" aria-hidden="true">
         <span className="orb orb-a" />
         <span className="orb orb-b" />
@@ -70,21 +66,7 @@ export default function Home() {
       {/* cursor spotlight — fixed, follows the pointer across the whole page */}
       <div className="page-spot" id="spot" aria-hidden="true" />
 
-      {/* ticker */}
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[0, 1].map((half) =>
-            TICKER_ITEMS.map((item, i) => (
-              <span key={`${half}-${i}`} className="tick-item">
-                <span>{item}</span>
-                <i>·</i>
-              </span>
-            )),
-          )}
-        </div>
-      </div>
-
-      {/* nav — floating glass pill, doma.xyz style */}
+      {/* nav — floating glass pill */}
       <div className="nav-wrap">
         <header className="nav glass" id="nav">
           <a className="wordmark" href="#top" aria-label="NoctFinance — home">
@@ -131,9 +113,6 @@ export default function Home() {
       <main id="top">
         {/* hero */}
         <section className="hero" id="hero">
-          <p className="kicker reveal">
-            {"// SIGNAL / NOISE"}&nbsp;&nbsp;·&nbsp;&nbsp;PRIVACY-PRESERVING MONEY MARKET
-          </p>
           <h1 className="reveal">
             Lend and borrow on-chain —{" "}
             <span className="decrypt-wrap">
@@ -145,227 +124,176 @@ export default function Home() {
             your balance sheet.
           </h1>
           <p className="sub reveal">
-            A privacy-preserving money market. Zero-knowledge proofs verify every position
-            — without revealing it.
+            Positions are processed inside a hardware enclave on Vela, not published
+            on-chain. A bounded reveal exists for authorized review.
           </p>
           <div className="cta-row reveal">
             <a className="btn btn-gradient" href="#waitlist">
               Join the waitlist
             </a>
-            <a className="btn btn-outline" href={GITHUB} target="_blank" rel="noopener noreferrer">
-              Read the source
+            <a className="btn btn-outline" href={VELA_DOCS} target="_blank" rel="noopener noreferrer">
+              How Vela works
             </a>
           </div>
 
-          <div className="stats reveal" id="stats">
+          <dl className="stats reveal">
             <div className="stat">
-              <em className="count" data-target="224" data-suffix="/224">
-                224/224
-              </em>
-              <label>tests passing</label>
+              <dt className="stat-v">5</dt>
+              <dd className="stat-l">contracts deployed on Base Sepolia</dd>
             </div>
             <div className="stat">
-              <em className="count" data-target="11">
-                11
-              </em>
-              <label>circuits compiled</label>
+              <dt className="stat-v">3</dt>
+              <dd className="stat-l">assets: USDC, ETH, ZEN</dd>
             </div>
             <div className="stat">
-              <em>
-                100<span className="pct">%</span>
-              </em>
-              <label>client-side proving</label>
+              <dt className="stat-v">AWS Nitro</dt>
+              <dd className="stat-l">enclave execution</dd>
             </div>
             <div className="stat">
-              <em className="count" data-target="0" data-suffix=" bytes">
-                0 bytes
-              </em>
-              <label>position data leaked</label>
+              <dt className="stat-v">1 account</dt>
+              <dd className="stat-l">per compliance reveal, never bulk</dd>
             </div>
-          </div>
+          </dl>
         </section>
 
-        {/* proof of build */}
-        <section className="section" id="proof">
-          <p className="kicker reveal">{"// PROOF OF BUILD"}</p>
+        {/* how privacy works */}
+        <section className="section" id="privacy">
           <div className="split">
             <div className="reveal">
               <h2>
-                We ship proofs,
+                Private inside.
                 <br />
-                not promises.
+                Settled in public.
               </h2>
               <p className="body">
-                Every claim on this page is checked in the repo. The circuits are compiled,
-                the verification keys are pinned, and the prover runs in your browser —
-                your secrets never touch our servers, because there are none.
+                Requests are encrypted on your device and executed inside an AWS Nitro
+                Enclave. The enclave signs each result, and smart contracts verify that
+                signature before anything settles.
               </p>
             </div>
-            <div className="terminal glass reveal" id="terminal">
-              <div className="term-bar">
-                <span className="dots">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="term-title">noctfinance — ci · main</span>
-              </div>
-              <div className="term-body">
-                {/* Server-rendered content so crawlers and no-JS visitors see it;
-                    the typewriter clears and retypes these lines on scroll. */}
-                <p className="term-line" data-cmd="forge test" data-out="224/224 tests <b>PASS</b>">
-                  <span className="cmd">forge test</span>
-                  <span className="out">
-                    224/224 tests <b>PASS</b>
-                  </span>
-                </p>
-                <p className="term-line" data-cmd="circuits" data-out="11 compiled · vk pinned">
-                  <span className="cmd">circuits</span>
-                  <span className="out">11 compiled · vk pinned</span>
-                </p>
-                <p className="term-line" data-cmd="prover" data-out="in-browser UltraHonk">
-                  <span className="cmd">prover</span>
-                  <span className="out">in-browser UltraHonk</span>
-                </p>
-                <p className="term-line" data-cmd="recovery" data-out="1 signature · full restore">
-                  <span className="cmd">recovery</span>
-                  <span className="out">1 signature · full restore</span>
-                </p>
-                <p className="term-cursor" id="termCursor">
-                  $ <span className="blink">▌</span>
-                </p>
-              </div>
-              <div className="term-foot">
-                <span>OPEN SOURCE</span>
-                <span className="grad-tick" />
-                <span>REPRODUCIBLE · DETERMINISTIC</span>
-              </div>
+            <div className="visibility glass reveal">
+              <dl className="vis">
+                <div className="vis-row vis-private">
+                  <dt>Private</dt>
+                  <dd>
+                    Positions, balances, debt, collateral and health. Held encrypted
+                    inside the enclave.
+                  </dd>
+                </div>
+                <div className="vis-row vis-public">
+                  <dt>Public</dt>
+                  <dd>
+                    Deposits and withdrawals: token, amount and timing, where funds cross
+                    into Vela.
+                  </dd>
+                </div>
+                <div className="vis-row vis-reveal">
+                  <dt>Revealable</dt>
+                  <dd>
+                    One named account, read-only, to an allowlisted authority. Never a
+                    bulk export.
+                  </dd>
+                </div>
+              </dl>
+              <p className="vis-foot">
+                No public link between your wallet and Noct activity; amounts are visible
+                where funds cross into Vela.
+              </p>
             </div>
           </div>
         </section>
 
         {/* spec sheet */}
         <section className="section" id="spec">
-          <p className="kicker reveal">{"// SPEC SHEET"}</p>
           <h2 className="reveal">
-            Private by construction.
+            Private by default.
             <br />
-            Verifiable by anyone.
+            Auditable by design.
           </h2>
           <div className="grid3">
             <article className="card glass glass-react reveal">
-              <span className="idx">01/</span>
               <span className="grad-tick" />
-              <h3>Shielded positions</h3>
+              <h3>Confidential positions</h3>
               <p>
-                Deposits, debts, and collateral live as encrypted notes. Your
-                counterparties see a valid market — never your book.
+                Balances, debt and collateral stay encrypted inside Vela. Only a state
+                root goes on-chain.
               </p>
               <dl className="kv">
                 <div>
                   <dt>state</dt>
-                  <dd>encrypted notes</dd>
+                  <dd>encrypted</dd>
                 </div>
                 <div>
-                  <dt>visibility</dt>
-                  <dd>owner-only</dd>
+                  <dt>runs in</dt>
+                  <dd>AWS Nitro Enclave</dd>
                 </div>
                 <div>
-                  <dt>leakage</dt>
-                  <dd>zero</dd>
+                  <dt>on-chain</dt>
+                  <dd>state root only</dd>
                 </div>
               </dl>
             </article>
             <article className="card glass glass-react reveal">
-              <span className="idx">02/</span>
               <span className="grad-tick" />
-              <h3>ZK-verified solvency</h3>
+              <h3>Attested execution</h3>
               <p>
-                Every borrow carries an UltraHonk proof that the position is
-                over-collateralized. The chain verifies math, not identities.
+                Every borrow is health-checked inside the enclave. The enclave signs the
+                result and contracts verify it before settling.
               </p>
               <dl className="kv">
                 <div>
-                  <dt>proof</dt>
-                  <dd>UltraHonk</dd>
+                  <dt>tee</dt>
+                  <dd>AWS Nitro</dd>
                 </div>
                 <div>
                   <dt>verified</dt>
-                  <dd>on-chain</dd>
+                  <dd>on-chain attestation</dd>
                 </div>
                 <div>
-                  <dt>trust</dt>
-                  <dd>none required</dd>
+                  <dt>checks</dt>
+                  <dd>every operation</dd>
                 </div>
               </dl>
             </article>
             <article className="card glass glass-react reveal">
-              <span className="idx">03/</span>
               <span className="grad-tick" />
-              <h3>Agent-native ERC-4337</h3>
+              <h3>Bounded compliance reveal</h3>
               <p>
-                Smart accounts and autonomous agents transact through account abstraction
-                — session keys, sponsored gas, policy-bound strategies.
+                For authorized review, one named account can be disclosed: read-only,
+                size-capped, never a bulk export.
               </p>
               <dl className="kv">
                 <div>
-                  <dt>accounts</dt>
-                  <dd>ERC-4337</dd>
+                  <dt>scope</dt>
+                  <dd>one account</dd>
                 </div>
                 <div>
-                  <dt>execution</dt>
-                  <dd>intent relayer</dd>
+                  <dt>access</dt>
+                  <dd>allowlisted, expiring</dd>
                 </div>
                 <div>
-                  <dt>policies</dt>
-                  <dd>user-signed</dd>
+                  <dt>output</dt>
+                  <dd>read-only, capped</dd>
                 </div>
               </dl>
             </article>
           </div>
         </section>
 
-        {/* how it works */}
+        {/* how it works — one loan, step by step */}
         <section className="section" id="how">
-          <p className="kicker reveal">{"// HOW IT WORKS"}</p>
-          <h2 className="reveal">Three steps. One signature.</h2>
-          <div className="steps">
-            <div className="step glass glass-react reveal">
-              <span className="step-n">1</span>
-              <h3>Sign once</h3>
-              <p>
-                One wallet signature derives your session keys. No accounts, no email, no
-                KYC to see your own money.
-              </p>
-            </div>
-            <div className="step-arrow reveal" aria-hidden="true">
-              →
-            </div>
-            <div className="step glass glass-react reveal">
-              <span className="step-n">2</span>
-              <h3>Prove in your browser</h3>
-              <p>
-                Deposits and borrows are proven client-side. What leaves your machine is a
-                proof — never a number.
-              </p>
-            </div>
-            <div className="step-arrow reveal" aria-hidden="true">
-              →
-            </div>
-            <div className="step glass glass-react reveal">
-              <span className="step-n">3</span>
-              <h3>The chain verifies</h3>
-              <p>
-                Contracts check the proof and update the shielded pool. Lose your device?
-                One signature restores everything.
-              </p>
-            </div>
+          <h2 className="reveal">Follow one loan.</h2>
+          <p className="body reveal">
+            What you do, what happens inside the enclave, and what anyone watching the
+            chain can see, at each step.
+          </p>
+          <div className="reveal">
+            <Explainer />
           </div>
         </section>
 
         {/* faq */}
         <section className="section" id="faq">
-          <p className="kicker reveal">{"// FAQ"}</p>
           <h2 className="reveal">Fair questions.</h2>
           <div className="faqs">
             {FAQ_ITEMS.map((item) => (
@@ -377,17 +305,12 @@ export default function Home() {
         {/* waitlist */}
         <section className="section closing" id="waitlist">
           <div className="closing-panel glass glass-react reveal">
-            <p className="kicker">{"// EARLY ACCESS"}</p>
             <h2>The quiet money market.</h2>
             <p className="status-line">
-              open source · 224/224 tests green · audits being scoped · testnet demo next
+              contracts live on Base Sepolia · app joins Vela testnet next · independent
+              audit pending
             </p>
             <WaitlistForm />
-            <div className="cta-row center">
-              <a className="btn btn-outline" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                Star the repo
-              </a>
-            </div>
             <p className="tiny">
               We send one confirmation link first — nothing is stored until you
               click it. Then one email, once, when testnet goes live. No
@@ -412,17 +335,17 @@ export default function Home() {
         <footer className="footer">
           <span>NoctFinance © 2026</span>
           <nav>
-            <a href="#proof">proof</a>
+            <a href="#privacy">privacy</a>
             <a href="#spec">protocol</a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-              github
+            <a href={VELA_DOCS} target="_blank" rel="noopener noreferrer">
+              vela docs
             </a>
             <a href="/cookies">cookies</a>
             <a href="https://drive.google.com/drive/folders/18C6fGByZtw_a94sECko-e4sZ7bYu1vX7?usp=sharing" target="_blank" rel="noopener noreferrer">
               media kit
             </a>
           </nav>
-          <span className="foot-sig">signal / noise — proofs over promises</span>
+          <span className="foot-sig">signal / noise — private by default, auditable by design</span>
         </footer>
       </div>
 
