@@ -71,7 +71,7 @@ const WIDE: Layout = {
   rowH: 38,
   rowGap: 8,
   chainLines: [{ y: 118 }, { y: 184 }, { y: 296 }],
-  authority: { x: 396, y: 366, w: 168, h: 34 },
+  authority: { x: 380, y: 366, w: 200, h: 34 },
   authorityText: ["Authority · 1 account"],
   authorityLink: [480, 366, 480, 346],
   title: { x: 480, y: 46 },
@@ -335,233 +335,13 @@ function Scene({ L }: { L: Layout }) {
 }
 
 
-/* ------------------------------------------------------------------------
-   3D version (desktop only). CSS 3D transforms, no library.
-
-   A 1000 x 540 stage rotated a little in perspective. The enclave is a real
-   box of glass with the ledger rows floating inside it at different depths;
-   the device and chain are slabs with thickness. Observer view frosts the
-   glass over and blurs what is behind it. The stage tilts toward the pointer.
-
-   Text stays on front-facing planes so it stays sharp. Anything with 3D
-   children never gets opacity or backdrop-filter (both flatten the subtree),
-   so dimming uses animated custom properties on leaf elements instead.
-   ------------------------------------------------------------------------ */
-
-const STAGE_W = 1000;
-const STAGE_H = 540;
-
-function Stage3D({ paused }: { paused: boolean }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(paused);
-  const [scale, setScale] = useState(0.8);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
-  // Fit: as wide as the column allows, no taller than the screen has room for.
-  useEffect(() => {
-    const fit = () => {
-      const w = wrapRef.current?.parentElement?.clientWidth ?? 1000;
-      const availH = Math.max(300, window.innerHeight - 300);
-      setScale(Math.min(w / STAGE_W, availH / STAGE_H));
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    if (wrapRef.current?.parentElement) ro.observe(wrapRef.current.parentElement);
-    window.addEventListener("resize", fit);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", fit);
-    };
-  }, []);
-
-  // Pointer tilt, eased, plus a very slow idle sway so it is never dead still.
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const stage = stageRef.current;
-    if (!wrap || !stage) return;
-    let tx = 0,
-      ty = 0,
-      cx = 0,
-      cy = 0,
-      raf = 0;
-    const onMove = (e: PointerEvent) => {
-      const r = wrap.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    };
-    const onLeave = () => {
-      tx = 0;
-      ty = 0;
-    };
-    wrap.addEventListener("pointermove", onMove);
-    wrap.addEventListener("pointerleave", onLeave);
-    const loop = (t: number) => {
-      if (!pausedRef.current) {
-        cx += (tx - cx) * 0.06;
-        cy += (ty - cy) * 0.06;
-        const sway = Math.sin(t / 3200) * 1.2;
-        stage.style.setProperty("--rx", `${10 - cy * 5}deg`);
-        stage.style.setProperty("--ry", `${-16 + cx * 7 + sway}deg`);
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      wrap.removeEventListener("pointermove", onMove);
-      wrap.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
-  const rows = ROWS.map(([k, v], i) => ({ k, v, y: 84 + i * 58, z: 44 - i * 26, i }));
-
-  return (
-    <div
-      ref={wrapRef}
-      className="b3"
-      role="img"
-      aria-label={ALT}
-      style={{ width: STAGE_W * scale, height: STAGE_H * scale }}
-    >
-      <div className="b3-scale" style={{ transform: `scale(${scale})` }} aria-hidden="true">
-        <div className="b3-stage" ref={stageRef}>
-          {/* ground shadows */}
-          <span className="b3-shadow" style={{ left: -10, top: 265, width: 240, height: 150, transform: "translate3d(0,0,50px) rotateX(90deg)" }} />
-          <span className="b3-shadow" style={{ left: 290, top: 305, width: 380, height: 230, transform: "rotateX(90deg)" }} />
-          <span className="b3-shadow" style={{ left: 740, top: 345, width: 260, height: 150, transform: "rotateX(90deg)" }} />
-
-          {/* connectors, on the stage floor plane of each part */}
-          <span className="b3-wire b3-wire-in" style={{ left: 208, top: 244, width: 124, transform: "translateZ(56px)" }} />
-          <span className="b3-wire b3-wire-out" style={{ left: 626, top: 376, width: 138, transform: "translateZ(40px)" }} />
-          <span className="b3-wire b3-wire-auth" style={{ left: 480, top: 418, height: 36, transform: "translateZ(30px)" }} />
-
-          {/* your device */}
-          <div className="b3-card b3-actor" style={{ left: 20, top: 150, width: 190, height: 190, transform: "translateZ(50px)" }}>
-            <svg viewBox="-20 -30 40 60" width="40" height="60" className="b3-ico">
-              <rect x="-15" y="-26" width="30" height="52" rx="6" className="bd-icon" />
-              <path d="M-4 -4 v-3 a4 4 0 0 1 8 0 v3 M-6 -4 h12 v10 h-12 z" className="bd-icon" />
-            </svg>
-            <p className="b3-label">Your device</p>
-            <p className="b3-sub">encrypts a request</p>
-          </div>
-
-          {/* the enclave: a glass box with a ledger floating inside it */}
-          <div className="b3-vault" style={{ left: 330, top: 40, width: 300, height: 380 }}>
-            <span className="b3-face b3-face-back" />
-            <span className="b3-face b3-face-left" />
-            <span className="b3-face b3-face-right" />
-            <span className="b3-face b3-face-top" />
-            <span className="b3-face b3-face-bottom" />
-
-            {rows.map((r) => (
-              <div key={r.k} className={`b3-plate b3-plate-${r.i}`} style={{ top: r.y, transform: `translateZ(${r.z}px)` }}>
-                <span className="b3-plate-glow" />
-                <span className="bd-key">{r.k}</span>
-                <span className="bd-val">{r.v}</span>
-              </div>
-            ))}
-
-            <div className="b3-face b3-face-front">
-              <p className="b3-label b3-vtitle">Vela enclave</p>
-              <p className="b3-sub b3-vsub">AWS Nitro</p>
-            </div>
-            <span className="b3-frost" />
-
-            <div className="b3-signer" style={{ transform: "translateZ(74px)" }}>
-              <span className="b3-signer-ring" />
-              <p className="b3-sub">signs result</p>
-            </div>
-          </div>
-
-          {/* the public chain: a slab */}
-          <div className="b3-chain" style={{ left: 760, top: 40, width: 220, height: 380 }}>
-            <span className="b3-face b3-chain-back" />
-            <span className="b3-face b3-chain-side" />
-            <span className="b3-face b3-chain-side b3-chain-side-r" />
-            <div className="b3-chain-front">
-              <p className="b3-label">Base chain</p>
-              <p className="b3-sub">public</p>
-              <div className="b3-slot" style={{ top: 86 }} />
-              <div className="b3-slot" style={{ top: 156 }} />
-              <div className="b3-slot" style={{ top: 312 }} />
-              <div className="b3-entry b3-entry-req" style={{ top: 90 }}>
-                <span className="bd-key">request</span>
-                <span className="bd-pub">#4821 processed</span>
-              </div>
-              <div className="b3-entry" style={{ top: 160 }}>
-                <span className="bd-key">state root</span>
-                <span className="bd-pub b3-hash-a">0x4f…a1</span>
-                <span className="bd-pub b3-hash-b">0x9c…3e</span>
-              </div>
-              <div className="b3-entry b3-entry-att" style={{ top: 316 }}>
-                <span className="bd-key">attestation</span>
-                <span className="bd-pub bd-ok">✓ verified</span>
-              </div>
-            </div>
-          </div>
-
-          {/* authority */}
-          <div className="b3-auth" style={{ left: 396, top: 454, transform: "translateZ(30px)" }}>
-            <svg viewBox="-12 -8 40 16" width="30" height="12" className="b3-key-ico">
-              <circle r="4.5" cx="-2" className="bd-icon" />
-              <path d="M2.5 0 h9 M8 0 v4 M11.5 0 v3" className="bd-icon" />
-            </svg>
-            <span>Authority · 1 account</span>
-          </div>
-
-          {/* things in motion */}
-          {[0, 1, 2].map((n) => (
-            <span
-              key={n}
-              className={`b3-packet b3-packet-${n}`}
-              style={{ left: 212, top: 236, ["--dx" as string]: "116px", ["--dz" as string]: "14px" }}
-            >
-              <svg viewBox="-14 -8 28 16" width="28" height="16">
-                <rect x="-14" y="-8" width="28" height="16" rx="8" className="bd-packet-body" />
-                <path d="M-3 0.5 v-2 a3 3 0 0 1 6 0 v2 M-4.5 0.5 h9 v5 h-9 z" className="bd-packet-lock" />
-              </svg>
-            </span>
-          ))}
-          <span className="b3-seal" style={{ left: 396, top: 364, ["--dx" as string]: "354px", ["--dz" as string]: "-52px" }}>
-            <svg viewBox="-13 -13 26 26" width="26" height="26">
-              <circle r="13" fill="url(#b3-grad)" />
-              <path d="M-5 0.5 l3.6 3.8 l7-8" className="bd-seal-check" />
-              <defs>
-                <linearGradient id="b3-grad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#22d3ee" />
-                  <stop offset="1" stopColor="#a3e635" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function BoundaryDiagram({ title }: { title: string }) {
   const [enhanced, setEnhanced] = useState(false);
   const [lens, setLens] = useState<Lens>("you");
   const [paused, setPaused] = useState(false);
-  const [use3d, setUse3d] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setEnhanced(true), []);
-
-  // 3D is an enhancement: wide screens, motion allowed, 3D transforms supported.
-  // Everywhere else (phones, reduced motion, no JS) the flat diagram stays.
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 721px) and (prefers-reduced-motion: no-preference)");
-    const update = () => setUse3d(mq.matches && CSS.supports("transform-style", "preserve-3d"));
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   // Stop the loop while it is off screen.
   useEffect(() => {
@@ -580,7 +360,7 @@ export function BoundaryDiagram({ title }: { title: string }) {
   return (
     <div
       ref={rootRef}
-      className={`bd${enhanced ? " is-enhanced" : ""} bd-lens-${lens}${paused ? " is-paused" : ""}${use3d ? " is-3d" : ""}`}
+      className={`bd${enhanced ? " is-enhanced" : ""} bd-lens-${lens}${paused ? " is-paused" : ""}`}
     >
       <div className="bd-bar">
         <h2 className="bd-title reveal">{title}</h2>
@@ -601,7 +381,7 @@ export function BoundaryDiagram({ title }: { title: string }) {
       </div>
 
       <div className="bd-canvas">
-        {use3d ? <Stage3D paused={paused} /> : <Scene L={WIDE} />}
+        <Scene L={WIDE} />
         <Scene L={TALL} />
       </div>
 
