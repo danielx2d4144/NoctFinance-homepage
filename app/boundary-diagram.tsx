@@ -362,8 +362,8 @@ export function BoundaryDiagram({ title }: { title: string }) {
       ref={rootRef}
       className={`bd${enhanced ? " is-enhanced" : ""} bd-lens-${lens}${paused ? " is-paused" : ""}`}
     >
-      <div className="bd-bar">
-        <h2 className="bd-title reveal">{title}</h2>
+      <div className="bd-bar reveal">
+        <h2 className="bd-title">{title}</h2>
         <div className="bd-switch" role="radiogroup" aria-label="Point of view">
           {(["you", "observer"] as const).map((v) => (
             <button
@@ -380,16 +380,17 @@ export function BoundaryDiagram({ title }: { title: string }) {
         </div>
       </div>
 
-      <div className="bd-canvas">
-        <Scene L={WIDE} />
-        <Scene L={TALL} />
-      </div>
+      <div className="bd-visual reveal">
+        <div className="bd-canvas">
+          <Scene L={WIDE} />
+          <Scene L={TALL} />
+        </div>
 
-      <div className="bd-foot">
-        <p className="bd-caption" aria-live="polite">
-          {caption}
-        </p>
-        <p className="bd-illus">Illustrative values</p>
+        <div className="bd-foot">
+          <p className="bd-caption" aria-live="polite">
+            {caption}
+          </p>
+        </div>
       </div>
     </div>
   );

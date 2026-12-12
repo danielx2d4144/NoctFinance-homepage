@@ -3,6 +3,17 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL, SOCIAL, X_HANDLE } from "./site";
 import { CookieBanner } from "./cookie-banner";
+import { ScrollReveals } from "./scroll-reveals";
+
+const revealBootstrap = `(() => {
+  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement;
+  root.classList.add("reveal-enabled");
+  const timeout = window.setTimeout(() => {
+    if (!root.classList.contains("reveal-ready")) root.classList.remove("reveal-enabled");
+  }, 3000);
+  root.dataset.revealTimeout = String(timeout);
+})();`;
 
 const sans = Space_Grotesk({
   subsets: ["latin"],
@@ -122,13 +133,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: revealBootstrap }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <ScrollReveals />
         <CookieBanner />
       </body>
     </html>

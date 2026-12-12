@@ -1,0 +1,9 @@
+<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sendly logo mark (glyph geometry identical to SendlyMark on sendlyai.com,
+       which is drawn in currentColor and rendered in white on dark surfaces,
+       e.g. the site footer). White version for dark backgrounds. -->
+  <rect x="0" y="0.5" width="15" height="3.5" rx="1.75" fill="#FFFFFF"/>
+  <rect x="0" y="6" width="10.5" height="3.5" rx="1.75" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="0" y="11.5" width="6" height="3.5" rx="1.75" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="20" cy="7.75" r="2.7" fill="#FFFFFF"/>
+</svg>

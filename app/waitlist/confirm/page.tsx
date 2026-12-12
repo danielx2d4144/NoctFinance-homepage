@@ -96,7 +96,7 @@ export default async function ConfirmPage({
 
   return (
     <main className="section closing" style={{ minHeight: "100dvh", display: "grid", alignContent: "center" }}>
-      <div className="closing-panel glass">
+      <div className="closing-panel glass reveal">
         <p className="kicker">{outcome.kicker}</p>
         <h2>{outcome.heading}</h2>
         <p className="sub" style={{ margin: "24px auto 0" }}>

@@ -48,7 +48,7 @@ export default function CookiesPage() {
 
       <div className="cookies-wrap">
         {/* back link */}
-        <div className="cookies-back">
+        <div className="cookies-back reveal">
           <Link href="/" className="cookies-back-link">
             ← back to NoctFinance
           </Link>
@@ -56,7 +56,7 @@ export default function CookiesPage() {
 
         <article className="cookies-article glass glass-frosted">
           {/* header */}
-          <header className="cookies-header">
+          <header className="cookies-header reveal">
             <p className="kicker">{"// LEGAL"}</p>
             <h1 className="cookies-h1">Cookie Policy</h1>
             <p className="cookies-meta">
@@ -65,7 +65,7 @@ export default function CookiesPage() {
           </header>
 
           {/* sections */}
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">What are cookies?</h2>
             <p>
               Cookies are small text files placed on your device when you visit
@@ -75,7 +75,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">How we use cookies</h2>
             <p>
               NoctFinance is a static marketing site. We do not run advertising
@@ -101,7 +101,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">Cookies we set</h2>
             <p>
               The table below lists every cookie this site places. We audit it
@@ -136,7 +136,7 @@ export default function CookiesPage() {
             </div>
           </section>
 
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">Your choices</h2>
             <p>
               You can withdraw or change your consent at any time by clearing
@@ -155,7 +155,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">Changes to this policy</h2>
             <p>
               We may update this policy when we make changes to the site. The
@@ -165,7 +165,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section className="cookies-section">
+          <section className="cookies-section reveal">
             <h2 className="cookies-h2">Contact</h2>
             <p>
               Questions about this policy or our data practices?{" "}
@@ -176,7 +176,7 @@ export default function CookiesPage() {
           </section>
 
           {/* footer strip */}
-          <div className="cookies-foot">
+          <div className="cookies-foot reveal">
             <Link href="/" className="btn btn-outline cookies-home-btn">
               ← Back to NoctFinance
             </Link>

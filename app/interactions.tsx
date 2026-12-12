@@ -54,42 +54,6 @@ export function Interactions() {
       });
     }
 
-    /* social dock — retire it once the footer is on screen. The footer carries
-       the same two links, so leaving the fixed cluster up means it sits on top
-       of its own duplicate and clips the signature line. Enhancement only: with
-       no JS the dock simply stays, and the scripting:none rule reserves room. */
-    const dock = document.querySelector(".social-dock");
-    const footer = document.querySelector(".footer-wrap");
-    if (dock && footer) {
-      const dockIo = new IntersectionObserver(
-        ([en]) => dock.classList.toggle("dock-hidden", en.isIntersecting),
-        { threshold: 0 },
-      );
-      dockIo.observe(footer);
-      cleanups.push(() => dockIo.disconnect());
-    }
-
-    /* scroll reveals (staggered) */
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const el = en.target as HTMLElement;
-          const parent = el.parentElement;
-          const siblings = parent
-            ? Array.from(parent.querySelectorAll(":scope > .reveal, :scope > * > .reveal"))
-            : [];
-          const i = Math.max(0, siblings.indexOf(el));
-          el.style.transitionDelay = Math.min(i * 90, 450) + "ms";
-          el.classList.add("in");
-          io.unobserve(el);
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    cleanups.push(() => io.disconnect());
-
     /* cipher decrypt on the hero keyword */
     const GLYPHS = "!<>-_\\/[]{}—=+*^?#01";
     function decrypt(el: HTMLElement, done?: () => void) {
@@ -126,20 +90,9 @@ export function Interactions() {
       cleanups.push(() => cancelAnimationFrame(raf));
     }
     const dec = document.getElementById("decrypt");
-    const underline = document.getElementById("underline");
-    if (dec && underline) {
-      // The wrap carries the class too: on phones the phrase wraps, so the rule
-      // is drawn as a per-line background on the text rather than the bar.
-      const revealUnderline = () => {
-        underline.classList.add("on");
-        underline.parentElement?.classList.add("on");
-      };
-      if (reduced) {
-        revealUnderline();
-      } else {
-        const t = setTimeout(() => decrypt(dec, revealUnderline), 350);
-        cleanups.push(() => clearTimeout(t));
-      }
+    if (dec && !reduced) {
+      const t = setTimeout(() => decrypt(dec), 350);
+      cleanups.push(() => clearTimeout(t));
     }
 
     return () => cleanups.forEach((fn) => fn());

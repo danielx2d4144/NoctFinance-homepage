@@ -1,18 +1,20 @@
 import { Interactions } from "./interactions";
 import { GlassPointer } from "./glass-pointer";
-import { WaitlistForm } from "./waitlist-form";
 import { BrandWordmark } from "./brand-wordmark";
-import { SocialLinks } from "./social-links";
-import { SocialDock } from "./social-dock";
+import { SiteFooter } from "./site-footer";
 import { LoanScenes } from "./loan-scenes";
 import { BoundaryDiagram } from "./boundary-diagram";
-import { CONTACT_EMAIL, VELA_DOCS } from "./site";
+import { PartnersSection } from "./partners-section";
+import { BlogSection } from "./blog-section";
+import { WaitlistSection } from "./waitlist-section";
+import { VELA_DOCS } from "./site";
 
 const NAV_LINKS = [
   { href: "#privacy", label: "Privacy" },
   { href: "#spec", label: "Protocol" },
   { href: "#how", label: "How it works" },
   { href: "#faq", label: "FAQ" },
+  { href: "/blog", label: "Blog" },
   { href: VELA_DOCS, label: "Vela docs", external: true },
 ];
 
@@ -44,7 +46,7 @@ const FAQ_ITEMS = [
 // One question = one frosted card.
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (
-    <details className="glass glass-react reveal">
+    <details className="glass glass-react">
       <summary>
         {q}
         <span className="faq-x">+</span>
@@ -85,8 +87,7 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          {/* The article is dropped at phone width — see .cta-the. Kept in the
-              markup rather than swapped at runtime so SSR ships one string. */}
+          {/* Kept in the header on desktop and tablet; mobile uses the menu CTA. */}
           <a className="btn btn-gradient btn-sm" href="#waitlist">
             Join<span className="cta-the">{" the"}</span> waitlist
           </a>
@@ -106,6 +107,9 @@ export default function Home() {
                   {l.label}
                 </a>
               ))}
+              <a className="btn btn-gradient nav-menu-cta" href="#waitlist">
+                Join the waitlist
+              </a>
             </nav>
           </details>
         </header>
@@ -115,14 +119,14 @@ export default function Home() {
         {/* hero */}
         <section className="hero" id="hero">
           <h1 className="reveal">
-            Lend and borrow on-chain —{" "}
-            <span className="decrypt-wrap">
+            <span className="hero-line">Lend and borrow</span>
+            <span className="hero-line">
+              on-chain{" "}
               <span className="decrypt" id="decrypt" data-text="without broadcasting">
                 without broadcasting
               </span>
-              <span className="grad-underline" id="underline" />
-            </span>{" "}
-            your balance sheet.
+            </span>
+            <span className="hero-line">your balance sheet.</span>
           </h1>
           <p className="sub reveal">
             Positions are processed inside a hardware enclave on Vela, not published
@@ -169,9 +173,8 @@ export default function Home() {
             <br />
             Auditable by design.
           </h2>
-          <div className="grid3">
-            <article className="card glass glass-react reveal">
-              <span className="grad-tick" />
+          <div className="grid3 reveal">
+            <article className="card glass glass-react">
               <h3>Confidential positions</h3>
               <p>
                 Balances, debt and collateral stay encrypted inside Vela. Only a state
@@ -192,8 +195,7 @@ export default function Home() {
                 </div>
               </dl>
             </article>
-            <article className="card glass glass-react reveal">
-              <span className="grad-tick" />
+            <article className="card glass glass-react">
               <h3>Attested execution</h3>
               <p>
                 Every borrow is health-checked inside the enclave. The enclave signs the
@@ -214,8 +216,7 @@ export default function Home() {
                 </div>
               </dl>
             </article>
-            <article className="card glass glass-react reveal">
-              <span className="grad-tick" />
+            <article className="card glass glass-react">
               <h3>Bounded compliance reveal</h3>
               <p>
                 For authorized review, one named account can be disclosed: read-only,
@@ -244,64 +245,25 @@ export default function Home() {
           <LoanScenes title="Follow one loan." />
         </section>
 
+        <PartnersSection />
+
+        <BlogSection />
+
         {/* faq */}
         <section className="section" id="faq">
           <h2 className="reveal">Fair questions.</h2>
-          <div className="faqs">
+          <div className="faqs reveal">
             {FAQ_ITEMS.map((item) => (
               <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
         </section>
 
-        {/* waitlist */}
-        <section className="section closing" id="waitlist">
-          <div className="closing-panel glass glass-react reveal">
-            <h2>The quiet money market.</h2>
-            <p className="status-line">
-              contracts live on Base Sepolia · app joins Vela testnet next · independent
-              audit pending
-            </p>
-            <WaitlistForm />
-            <p className="tiny">
-              We send one confirmation link first — nothing is stored until you
-              click it. Then one email, once, when testnet goes live. No
-              trackers, no sharing, unsubscribe in a click.
-            </p>
-          </div>
-        </section>
+        <WaitlistSection />
       </main>
 
-      {/* Two tiers: contact channels, then the existing legal/nav strip. The
-          email and the two icons would make four items in the old one-line
-          space-between row, which crowds badly before it wraps. */}
-      <div className="footer-wrap">
-        <div className="footer-contact">
-          <span className="footer-label">get in touch</span>
-          <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>
-          <SocialLinks />
-        </div>
+      <SiteFooter />
 
-        <footer className="footer">
-          <span>NoctFinance © 2026</span>
-          <nav>
-            <a href="#privacy">privacy</a>
-            <a href="#spec">protocol</a>
-            <a href={VELA_DOCS} target="_blank" rel="noopener noreferrer">
-              vela docs
-            </a>
-            <a href="/cookies">cookies</a>
-            <a href="https://drive.google.com/drive/folders/18C6fGByZtw_a94sECko-e4sZ7bYu1vX7?usp=sharing" target="_blank" rel="noopener noreferrer">
-              media kit
-            </a>
-          </nav>
-          <span className="foot-sig">signal / noise — private by default, auditable by design</span>
-        </footer>
-      </div>
-
-      <SocialDock />
       <Interactions />
       <GlassPointer />
     </>

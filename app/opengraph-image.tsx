@@ -49,8 +49,11 @@ export default function OpengraphImage() {
               letterSpacing: -2,
             }}
           >
-            <div>Lend and borrow on-chain —</div>
-            <div style={{ color: "#a3e635" }}>without broadcasting</div>
+            <div>Lend and borrow</div>
+            <div style={{ display: "flex", gap: 16 }}>
+              <span>on-chain</span>
+              <span style={{ color: "#a3e635" }}>without broadcasting</span>
+            </div>
             <div>your balance sheet.</div>
           </div>
         </div>

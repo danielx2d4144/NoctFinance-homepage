@@ -662,8 +662,8 @@ export function LoanScenes({ title }: { title: string }) {
       ref={rootRef}
       className={`bd ls-root${enhanced ? " is-enhanced" : ""} bd-lens-${lens}${paused ? " is-paused" : ""}`}
     >
-      <div className="bd-bar">
-        <h2 className="bd-title reveal">{title}</h2>
+      <div className="bd-bar reveal">
+        <h2 className="bd-title">{title}</h2>
         <div className="bd-switch" role="radiogroup" aria-label="Point of view">
           {(["you", "observer"] as const).map((v) => (
             <button
@@ -680,54 +680,55 @@ export function LoanScenes({ title }: { title: string }) {
         </div>
       </div>
 
-      <div className="ex-tabs ls-tabs" role="tablist" aria-label="Steps in the life of a loan">
+      <div className="ls-content reveal">
+        <div className="ex-tabs ls-tabs" role="tablist" aria-label="Steps in the life of a loan">
+          {SCENES.map((s, i) => (
+            <button
+              key={s.id}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`ls-tab-${s.id}`}
+              aria-selected={active === i}
+              aria-controls={`ls-panel-${s.id}`}
+              tabIndex={active === i ? 0 : -1}
+              className="ex-tab"
+              onClick={() => setActive(i)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+            >
+              <span className="ex-tab-n">{i + 1}</span>
+              {s.tab}
+            </button>
+          ))}
+        </div>
+
         {SCENES.map((s, i) => (
-          <button
+          <article
             key={s.id}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            role="tab"
-            type="button"
-            id={`ls-tab-${s.id}`}
-            aria-selected={active === i}
-            aria-controls={`ls-panel-${s.id}`}
-            tabIndex={active === i ? 0 : -1}
-            className="ex-tab"
-            onClick={() => setActive(i)}
-            onKeyDown={(e) => onKeyDown(e, i)}
+            id={`ls-panel-${s.id}`}
+            role={enhanced ? "tabpanel" : undefined}
+            aria-labelledby={enhanced ? `ls-tab-${s.id}` : undefined}
+            hidden={enhanced && active !== i}
+            className={`ls-panel ls-scene-${s.id}`}
           >
-            <span className="ex-tab-n">{i + 1}</span>
-            {s.tab}
-          </button>
+            <h3 className="ls-heading">
+              <span className="ex-title-n">{i + 1}</span>
+              {s.tab}
+            </h3>
+            <div className="bd-canvas">
+              <Scene cfg={s} L={WIDE} />
+              <Scene cfg={s} L={TALL} />
+            </div>
+            <div className="bd-foot">
+              <p className="bd-caption" aria-live={enhanced && active === i ? "polite" : undefined}>
+                {lens === "you" ? s.caption.you : s.caption.observer}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
-
-      {SCENES.map((s, i) => (
-        <article
-          key={s.id}
-          id={`ls-panel-${s.id}`}
-          role={enhanced ? "tabpanel" : undefined}
-          aria-labelledby={enhanced ? `ls-tab-${s.id}` : undefined}
-          hidden={enhanced && active !== i}
-          className={`ls-panel ls-scene-${s.id}`}
-        >
-          <h3 className="ls-heading">
-            <span className="ex-title-n">{i + 1}</span>
-            {s.tab}
-          </h3>
-          <div className="bd-canvas">
-            <Scene cfg={s} L={WIDE} />
-            <Scene cfg={s} L={TALL} />
-          </div>
-          <div className="bd-foot">
-            <p className="bd-caption" aria-live={enhanced && active === i ? "polite" : undefined}>
-              {lens === "you" ? s.caption.you : s.caption.observer}
-            </p>
-            <p className="bd-illus">Illustrative values</p>
-          </div>
-        </article>
-      ))}
     </div>
   );
 }
