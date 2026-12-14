@@ -15,7 +15,10 @@ const KY = 0.5 * S;
 const OX = 22;
 const OY = 300;
 const VB_W = 600;
-const VB_H = 412;
+/* Cropped to the drawing itself: the cast never reaches the top or bottom of
+   the projection, and the empty band only shrinks the figure. */
+const VB_Y = 12;
+const VB_H = 364;
 const BOARD_A = 17.5;
 const BOARD_B = 7;
 
@@ -478,7 +481,7 @@ function LiquidationScene({ step }: { step: number }) {
         tick={step === 3 ? 0.42 : 0.46}
         tickFrom={step === 0 ? 0.8 : undefined}
         warn={unhealthy}
-        status={["PRICE DROP: OVER THE LINE", "FOUND BY THE ENCLAVE", "UP TO HALF REPAID", "COLLATERAL TRANSFERRED"][step]}
+        status={["PRICE DROP: OVER THE LINE", "FOUND BY THE ENCLAVE", "UP TO HALF REPAID", "COLLATERAL SEIZED"][step]}
         leader={[10.4, 3.6, coll]}
       />
 
@@ -770,38 +773,45 @@ export function ProtocolFigures() {
           >
             <div className="pf-body">
               <div className="pf-fig">
-                <div className="pf-fig-head">
-                  <p className="pf-fig-label">{fl.fig}</p>
-                  <button type="button" className="pf-play" onClick={() => setAuto((a) => !a)} aria-label={auto ? "Pause automatic steps" : "Play automatic steps"}>
-                    {auto ? "Pause" : "Play"}
-                  </button>
-                </div>
-                <svg
-                  className="pf-svg"
-                  viewBox={`0 0 ${VB_W} ${VB_H}`}
-                  role="img"
-                  aria-label={`${fl.fig}. Step ${current + 1}, ${s.label}: ${s.text}`}
-                  focusable="false"
-                >
-                  <fl.Scene key={`${current}-${visible}`} step={current} />
-                </svg>
-                <div className="pf-stepbar" role="group" aria-label={`${fl.title} steps`}>
-                  {fl.steps.map((st, k) => (
+                <div className="pf-stage">
+                  <div className="pf-fig-head">
+                    <p className="pf-fig-label">{fl.fig}</p>
                     <button
-                      key={st.label}
                       type="button"
-                      className={`pf-stepbtn${k < current ? " is-done" : ""}`}
-                      aria-current={current === k ? "step" : undefined}
-                      onClick={() => selectStep(k)}
-                      tabIndex={enhanced ? 0 : -1}
+                      className="pf-play"
+                      onClick={() => setAuto((a) => !a)}
+                      aria-label={auto ? "Pause automatic steps" : "Play automatic steps"}
                     >
-                      <span className="pf-stepbar-track">
-                        <span key={`${tab}-${step}-${playing}`} className="pf-stepbar-fill" />
-                      </span>
-                      <span className="pf-stepbtn-n">{String(k + 1).padStart(2, "0")}</span>
-                      {st.label}
+                      {auto ? "Pause" : "Play"}
                     </button>
-                  ))}
+                  </div>
+                  <svg
+                    className="pf-svg"
+                    viewBox={`0 ${VB_Y} ${VB_W} ${VB_H}`}
+                    role="img"
+                    aria-label={`${fl.fig}. Step ${current + 1}, ${s.label}: ${s.text}`}
+                    focusable="false"
+                  >
+                    <fl.Scene key={`${current}-${visible}`} step={current} />
+                  </svg>
+                  <div className="pf-stepbar" role="group" aria-label={`${fl.title} steps`}>
+                    {fl.steps.map((st, k) => (
+                      <button
+                        key={st.label}
+                        type="button"
+                        className={`pf-stepbtn${k < current ? " is-done" : ""}`}
+                        aria-current={current === k ? "step" : undefined}
+                        onClick={() => selectStep(k)}
+                        tabIndex={enhanced ? 0 : -1}
+                      >
+                        <span className="pf-stepbar-track">
+                          <span key={`${tab}-${step}-${playing}`} className="pf-stepbar-fill" />
+                        </span>
+                        <span className="pf-stepbtn-n">{String(k + 1).padStart(2, "0")}</span>
+                        {st.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -825,6 +835,7 @@ export function ProtocolFigures() {
                         </span>
                         <span className="pf-step-d">{st.text}</span>
                         <span className="pf-step-v">{st.note}</span>
+                        <span className="pf-step-go" aria-hidden="true" />
                       </button>
                     </li>
                   ))}
