@@ -119,18 +119,19 @@ export default function Home() {
         {/* hero */}
         <section className="hero" id="hero">
           <h1 className="reveal">
-            <span className="hero-line">Lend and borrow</span>
             <span className="hero-line">
-              on-chain{" "}
-              <span className="decrypt" id="decrypt" data-text="without broadcasting">
-                without broadcasting
-              </span>
+              The{" "}
+              <span className="decrypt" id="decrypt" data-text="private,">
+                private,
+              </span>{" "}
+              compliant
             </span>
-            <span className="hero-line">your balance sheet.</span>
+            <span className="hero-line">market for capital</span>
           </h1>
           <p className="sub reveal">
-            Positions are processed inside a hardware enclave on Vela, not published
-            on-chain. A bounded reveal exists for authorized review.
+            A confidential lending market powered by Horizen Vela. Your balances
+            and borrowing stay off the public record, with compliance built into
+            the protocol.
           </p>
           <div className="cta-row reveal">
             <a className="btn btn-gradient" href="#waitlist">
