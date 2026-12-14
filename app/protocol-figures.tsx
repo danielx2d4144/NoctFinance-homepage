@@ -210,13 +210,19 @@ function Oracle({ on, b = 1.6 }: { on: boolean; b?: number }) {
 
 /* ---------- things in motion ---------- */
 
-type MoverKind = "coin" | "collateral" | "packet" | "request" | "price" | "report" | "badge";
+type MoverKind = "coin" | "coinFlat" | "collateral" | "packet" | "request" | "price" | "report" | "badge";
 
 const SHAPES: Record<MoverKind, ReactNode> = {
   coin: (
     <>
       <ellipse cy="3.5" rx="10" ry="5.5" className="pf-coin-edge" />
       <ellipse rx="10" ry="5.5" className="pf-coin-top" />
+    </>
+  ),
+  coinFlat: (
+    <>
+      <circle r="10" className="pf-coin-top" />
+      <circle r="4.6" className="pf-coin-ring" />
     </>
   ),
   collateral: (
@@ -259,9 +265,10 @@ const SHAPES: Record<MoverKind, ReactNode> = {
   ),
 };
 
+type MoveProps = { kind: MoverKind; phase?: "full" | "a" | "b"; delay?: number };
+
 /** Travels a two- or three-point path once per step. `phase` puts it in the first or second half. */
-function Mover({ path, kind, phase = "full", delay = 0 }: { path: V3[]; kind: MoverKind; phase?: "full" | "a" | "b"; delay?: number }) {
-  const s = path.map((p) => P(...p));
+function MoverPts({ s, kind, phase = "full", delay = 0 }: { s: Array<[number, number]> } & MoveProps) {
   const p0 = s[0];
   const p2 = s[s.length - 1];
   const p1 = s.length > 2 ? s[1] : [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2];
@@ -279,6 +286,14 @@ function Mover({ path, kind, phase = "full", delay = 0 }: { path: V3[]; kind: Mo
       {SHAPES[kind]}
     </g>
   );
+}
+
+function Mover({ path, ...rest }: { path: V3[] } & MoveProps) {
+  return <MoverPts s={path.map((p) => P(...p))} {...rest} />;
+}
+
+function Mover2({ path, ...rest }: { path: Array<[number, number]> } & MoveProps) {
+  return <MoverPts s={path} {...rest} />;
 }
 
 function Hud({
@@ -333,59 +348,266 @@ function Hud({
   );
 }
 
+/* ---------- flat toolkit ----------
+   The redrawn figures are front elevations. They keep the ink of the isometric
+   ones (hairlines on the night, lime for anything sealed inside the enclave,
+   white for what the chain shows) but each flow gets the composition it needs
+   rather than one shared board. */
+
+function FLabel({ x, y, children, className = "" }: { x: number; y: number; children: ReactNode; className?: string }) {
+  return (
+    <text className={`pf-flabel ${className}`} x={x} y={y} textAnchor="middle">
+      {children}
+    </text>
+  );
+}
+
+/** A dashed room: the enclave, sealed, with everything private drawn inside it. */
+function FRoom({ x, y, w, h, label }: { x: number; y: number; w: number; h: number; label: string }) {
+  return (
+    <g className="pf-cage">
+      <rect className="pf-cage-glass" x={x} y={y} width={w} height={h} rx="20" />
+      <rect className="pf-cage-edge" x={x} y={y} width={w} height={h} rx="20" fill="none" />
+      <g className="pf-seal" transform={`translate(${x + w / 2} ${y})`}>
+        <circle className="pf-seal-disc" r="14" />
+        <rect className="pf-seal-ink" x="-7" y="-2.5" width="14" height="11" rx="2.5" />
+        <path className="pf-seal-ink" d="M-4 -2.5 v-3 a4 4 0 0 1 8 0 v3" />
+      </g>
+      <FLabel x={x + w / 2} y={y + 34} className="pf-cage-label">
+        {label}
+      </FLabel>
+    </g>
+  );
+}
+
+/** A billfold, not a box. */
+function FWallet({ on, cx, cy, labelY, label = "YOUR WALLET" }: { on: boolean; cx: number; cy: number; labelY: number; label?: string }) {
+  const w = 104;
+  const h = 66;
+  const x = cx - w / 2;
+  const y = cy - h / 2;
+  return (
+    <Part on={on}>
+      <rect className="pf-sheet" x={cx - 30} y={y - 15} width={60} height={22} rx="3" />
+      <rect className="pf-solid" x={x} y={y} width={w} height={h} rx="12" />
+      <path className="pf-detail" d={`M${x + 1} ${y + 24} h${w - 2}`} />
+      <rect className="pf-solid" x={cx + 16} y={cy + 2} width={28} height={19} rx="7" />
+      <circle className="pf-detail" cx={cx + 30} cy={cy + 11.5} r="3.6" />
+      <FLabel x={cx} y={labelY}>
+        {label}
+      </FLabel>
+    </Part>
+  );
+}
+
+/** A vault door, for the custody contract that holds the public side of the money. */
+function FVault({ on, cx, cy, labelY, label = "CUSTODY · BASE" }: { on: boolean; cx: number; cy: number; labelY: number; label?: string }) {
+  const s = 96;
+  const x = cx - s / 2;
+  const y = cy - s / 2;
+  return (
+    <Part on={on}>
+      <rect className="pf-solid" x={x} y={y} width={s} height={s} rx="13" />
+      <rect className="pf-detail" x={x + 10} y={y + 10} width={s - 20} height={s - 20} rx="9" />
+      <circle className="pf-detail" cx={cx} cy={cy} r="21" />
+      <path className="pf-detail" d={`M${cx - 21} ${cy} h42 M${cx} ${cy - 21} v42`} />
+      <circle className="pf-solid" cx={cx} cy={cy} r="7" />
+      <path className="pf-detail" d={`M${x + 4} ${y + 19} h8 M${x + 4} ${y + s - 19} h8`} />
+      <FLabel x={cx} y={labelY}>
+        {label}
+      </FLabel>
+    </Part>
+  );
+}
+
+/** The pool as a tank you can read the level of. The liquid is a tall body
+    clipped to the glass and slid down, so the surface stays an ellipse. */
+function FTank({
+  on,
+  cx,
+  top,
+  bottom,
+  rx,
+  ry,
+  level,
+  labelY,
+  label,
+}: {
+  on: boolean;
+  cx: number;
+  top: number;
+  bottom: number;
+  rx: number;
+  ry: number;
+  level: number;
+  labelY: number;
+  label: string;
+}) {
+  const bodyH = bottom - top;
+  const region = `M${cx - rx} ${top} L${cx - rx} ${bottom} A${rx} ${ry} 0 0 0 ${cx + rx} ${bottom} L${cx + rx} ${top} A${rx} ${ry} 0 0 1 ${cx - rx} ${top} Z`;
+  return (
+    <Part on={on} tone="in">
+      <clipPath id="pf-tank-clip">
+        <path d={region} />
+      </clipPath>
+      <g clipPath="url(#pf-tank-clip)">
+        <g className="pf-liquid" style={{ transform: `translateY(${r1((1 - level) * bodyH)}px)` }}>
+          <rect className="pf-liquid-body" x={cx - rx} y={top} width={rx * 2} height={bodyH + 60} />
+          <ellipse className="pf-liquid-top" cx={cx} cy={top} rx={rx} ry={ry} />
+        </g>
+      </g>
+      {[0.25, 0.5, 0.75].map((f) => (
+        <path key={f} className="pf-detail" d={`M${cx - rx - 9} ${r1(bottom - bodyH * f)} h6`} />
+      ))}
+      <path className="pf-glass" d={`M${cx - rx} ${top} L${cx - rx} ${bottom} A${rx} ${ry} 0 0 0 ${cx + rx} ${bottom} L${cx + rx} ${top}`} />
+      <ellipse className="pf-glass-top" cx={cx} cy={top} rx={rx} ry={ry} />
+      <FLabel x={cx} y={labelY}>
+        {label}
+      </FLabel>
+    </Part>
+  );
+}
+
+/** A standing gauge, for a share of something that rises and falls. */
+function FGauge({
+  on,
+  x,
+  y,
+  w,
+  h,
+  fill,
+  labelY,
+  label,
+}: {
+  on: boolean;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fill: number;
+  labelY: number;
+  label: string;
+}) {
+  return (
+    <Part on={on} tone="in">
+      <rect className="pf-gauge-track" x={x} y={y} width={w} height={h} rx={w / 2} />
+      <rect
+        className="pf-gauge-fill"
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={w / 2}
+        style={{ transform: `scaleY(${fill})`, opacity: fill > 0.01 ? 1 : 0 }}
+      />
+      <FLabel x={x + w / 2} y={labelY}>
+        {label}
+      </FLabel>
+    </Part>
+  );
+}
+
+function FPeople({ on, cx, ys, labelY, label }: { on: boolean; cx: number; ys: number[]; labelY: number; label: string }) {
+  return (
+    <Part on={on}>
+      {ys.map((cy) => (
+        <g key={cy}>
+          <circle className="pf-solid" cx={cx} cy={cy - 11} r="8" />
+          <path className="pf-solid" d={`M${cx - 14} ${cy + 14} a14 14 0 0 1 28 0 Z`} />
+        </g>
+      ))}
+      <FLabel x={cx} y={labelY}>
+        {label}
+      </FLabel>
+    </Part>
+  );
+}
+
+/** The public ledger: a row of entries, one of which lights when this step
+    publishes something. What the chain does not see stays off it. */
+function FLedger({ x1, x2, y, active, caption }: { x1: number; x2: number; y: number; active: boolean; caption: string }) {
+  const n = 7;
+  return (
+    <g className={`pf-ledger${active ? " is-on" : ""}`}>
+      <line className="pf-ledger-line" x1={x1} y1={y} x2={x2} y2={y} />
+      {Array.from({ length: n }, (_, i) => {
+        const x = x1 + ((x2 - x1) * (i + 0.5)) / n;
+        return (
+          <rect
+            key={i}
+            className={`pf-ledger-block${active && i === n - 2 ? " is-lit" : ""}`}
+            x={r1(x - 9)}
+            y={y - 13}
+            width="18"
+            height="13"
+            rx="2.5"
+          />
+        );
+      })}
+      <text className="pf-ledger-t" x={x1} y={y + 21}>
+        BASE · PUBLIC LEDGER
+      </text>
+      <text className="pf-ledger-s" x={x1} y={y + 37}>
+        {caption}
+      </text>
+    </g>
+  );
+}
+
+/** The eye that marks the public side, mirroring the seal on the enclave. */
+function FEye({ cx, cy, on, label = "PUBLIC" }: { cx: number; cy: number; on: boolean; label?: string }) {
+  return (
+    <g className={`pf-mark pf-eye${on ? " is-on" : ""}`} transform={`translate(${cx} ${cy})`}>
+      <path d="M-13 0 Q0 -11 13 0 Q0 11 -13 0 Z" />
+      <circle r="3.4" />
+      <text y="26" textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function FLink({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  return <line className="pf-link" x1={x1} y1={y} x2={x2} y2={y} />;
+}
 /* ---------- the four figures ---------- */
 
 const WALLET_TOP: V3 = [1.9, 3.7, 1.4];
 const CUSTODY_TOP: V3 = [6.2, 3.8, 1.9];
 
+const ISO_VB = `0 ${VB_Y} ${VB_W} ${VB_H}`;
+const FLAT_VB = "0 0 600 460";
+
+/* Supply, "the tank": your money crosses from the public side on the left into
+   the sealed room on the right, where the pool has a level you can read. */
 function SupplyScene({ step }: { step: number }) {
-  const shares = [0, 0.55, 0.95, 0.5][step];
-  const pool = [0.9, 1.1, 1.35, 1.2][step];
+  const level = [0.42, 0.55, 0.8, 0.62][step];
+  const shares = [0, 0.45, 0.66, 0.2][step];
+  const published = step === 0 || step === 3;
+  const caption = ["DEPOSIT PUBLISHED", "NOTHING PUBLISHED", "NOTHING PUBLISHED", "WITHDRAWAL PUBLISHED"][step];
+  const base = 362;
   return (
     <>
-      <Board />
-      <Part on={step === 2}>
-        {[1.3, 3.0, 4.7].map((b) => (
-          <g key={b}>
-            <Box a={15.4} b={b} wa={1} wb={1} h={0.7} />
-            <Stack a={15.9} b={b + 0.5} r={0.3} z={0.7} h={0.32} />
-          </g>
-        ))}
-        <Label at={[15.9, 6.6, 0]} dy={8}>
-          BORROWERS
-        </Label>
-      </Part>
-      <CageBack />
-      <Part on={step >= 1} tone="in">
-        <Stack a={10.7} b={3.0} r={1.15} h={pool} rings={3} />
-        <Label at={[10.7, 3.0, pool]} dy={-22}>
-          POOL
-        </Label>
-      </Part>
-      <Part on={step >= 1} tone="in">
-        <Box a={12.3} b={4.2} wa={0.9} wb={0.9} h={shares} />
-        {shares > 0 && (
-          <Label at={[12.75, 4.65, shares]} dy={-18}>
-            YOUR SHARES
-          </Label>
-        )}
-      </Part>
-      <CageFront />
-      <Custody on={step === 0 || step === 3} />
-      <Wallet on={step !== 2} />
-      <Eye on={step === 0 || step === 3} />
-      <Lock on={step === 1 || step === 2} />
+      <FRoom x={258} y={44} w={252} h={356} label="VELA ENCLAVE · AWS NITRO" />
+      <FEye cx={146} cy={150} on={published} />
+      <FLink x1={140} x2={154} y={290} />
+      <FTank on={step >= 1} cx={352} top={132} bottom={340} rx={60} ry={15} level={level} labelY={base} label="POOL" />
+      <FGauge on={shares > 0} x={446} y={172} w={30} h={168} fill={shares} labelY={base + 19} label="YOUR SHARES" />
+      <FPeople on={step === 2} cx={552} ys={[158, 244, 330]} labelY={base} label="BORROWERS" />
+      <FWallet on={step !== 2} cx={84} cy={290} labelY={base} />
+      <FVault on={published} cx={204} cy={290} labelY={base + 19} />
+      <FLedger x1={16} x2={250} y={400} active={published} caption={caption} />
 
-      {step === 0 && <Mover kind="coin" path={[WALLET_TOP, [4.1, 3.7, 2.7], CUSTODY_TOP]} />}
-      {step === 1 && <Mover kind="packet" path={[WALLET_TOP, [6.2, 3.4, 3.8], [10.7, 3.0, 2.0]]} />}
+      {step === 0 && <Mover2 kind="coinFlat" path={[[128, 282], [170, 238], [204, 282]]} />}
+      {step === 1 && <Mover2 kind="packet" path={[[104, 272], [238, 136], [326, 180]]} />}
       {step === 2 &&
-        [1.8, 3.5, 5.2].map((b, i) => (
-          <Mover key={b} kind="coin" delay={i * 380} path={[[15.9, b, 1.2], [13.4, 3.2, 2.6], [10.7, 3.0, 1.8]]} />
+        [150, 240, 330].map((y, i) => (
+          <Mover2 key={y} kind="coinFlat" delay={i * 420} path={[[540, y], [492, 108], [382, 168]]} />
         ))}
       {step === 3 && (
         <>
-          <Mover kind="badge" phase="a" path={[[10.7, 3.0, 2.2], [8.4, 3.4, 3.6], CUSTODY_TOP]} />
-          <Mover kind="coin" phase="b" path={[CUSTODY_TOP, [4.1, 3.7, 2.7], WALLET_TOP]} />
+          <Mover2 kind="badge" phase="a" path={[[332, 175], [268, 138], [210, 262]]} />
+          <Mover2 kind="coinFlat" phase="b" path={[[196, 288], [160, 244], [120, 286]]} />
         </>
       )}
     </>
@@ -585,6 +807,7 @@ type Step = { label: string; text: string };
 type Flow = {
   id: string;
   tab: string;
+  vb: string;
   fig: string;
   title: string;
   intro: string;
@@ -595,6 +818,7 @@ type Flow = {
 const FLOWS: Flow[] = [
   {
     id: "supply",
+    vb: FLAT_VB,
     tab: "Supply",
     fig: "Fig. 01 / How supply works",
     title: "Supply",
@@ -610,6 +834,7 @@ const FLOWS: Flow[] = [
   },
   {
     id: "borrow",
+    vb: ISO_VB,
     tab: "Borrow",
     fig: "Fig. 02 / How a borrow works",
     title: "Borrow",
@@ -628,6 +853,7 @@ const FLOWS: Flow[] = [
   },
   {
     id: "liquidation",
+    vb: ISO_VB,
     tab: "Liquidation",
     fig: "Fig. 03 / How liquidation works",
     title: "Liquidation",
@@ -643,6 +869,7 @@ const FLOWS: Flow[] = [
   },
   {
     id: "compliance",
+    vb: ISO_VB,
     tab: "Compliance",
     fig: "Fig. 04 / How a compliance reveal works",
     title: "Compliance reveal",
@@ -664,6 +891,7 @@ export function ProtocolFigures() {
   const [enhanced, setEnhanced] = useState(false);
   const [tab, setTab] = useState(0);
   const [step, setStep] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
   const [auto, setAuto] = useState(true);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -687,7 +915,9 @@ export function ProtocolFigures() {
     return () => io.disconnect();
   }, []);
 
-  const playing = enhanced && auto && visible && !reduced;
+  /* Hovering a step row shows that step, so the write-up and the drawing are one
+     control. Autoplay holds while the pointer is on a row and resumes after. */
+  const playing = enhanced && auto && visible && !reduced && hover === null;
 
   useEffect(() => {
     if (!playing) return;
@@ -698,6 +928,7 @@ export function ProtocolFigures() {
   const selectTab = (i: number) => {
     setTab(i);
     setStep(0);
+    setHover(null);
     setAuto(true);
   };
   const selectStep = (i: number) => {
@@ -747,7 +978,7 @@ export function ProtocolFigures() {
       </div>
 
       {FLOWS.map((fl, i) => {
-        const current = tab === i ? step : 0;
+        const current = tab === i ? hover ?? step : 0;
         const s = fl.steps[current];
         return (
           <section
@@ -774,7 +1005,8 @@ export function ProtocolFigures() {
                   </div>
                   <svg
                     className="pf-svg"
-                    viewBox={`0 ${VB_Y} ${VB_W} ${VB_H}`}
+                    viewBox={fl.vb}
+                    preserveAspectRatio="xMidYMid meet"
                     role="img"
                     aria-label={`${fl.fig}. Step ${current + 1}, ${s.label}: ${s.text}`}
                     focusable="false"
@@ -795,6 +1027,10 @@ export function ProtocolFigures() {
                         className={`pf-step${k < current ? " is-done" : ""}`}
                         aria-current={current === k ? "step" : undefined}
                         onClick={() => selectStep(k)}
+                        onMouseEnter={() => setHover(k)}
+                        onMouseLeave={() => setHover((h) => (h === k ? null : h))}
+                        onFocus={() => setHover(k)}
+                        onBlur={() => setHover((h) => (h === k ? null : h))}
                         tabIndex={enhanced ? 0 : -1}
                       >
                         <span className="pf-step-track">

@@ -1161,9 +1161,9 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 }
 .pf.is-enhanced .pf-play { display: block; }
 .pf-play:hover { color: var(--txt); border-color: rgba(255, 255, 255, 0.28); }
-/* Auto margins centre the drawing in whatever height the write-up leaves,
-   and push the step rail to the foot of the stage. */
-.pf-svg { display: block; width: 100%; height: auto; margin: auto 0; overflow: visible; }
+/* The drawing takes whatever height the write-up leaves and scales to fit it,
+   so a figure never makes the section taller than one screen. */
+.pf-svg { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; margin-top: 10px; overflow: visible; }
 
 /* the write-up, with nothing behind it but the sky */
 .pf-side { padding-top: 6px; }
@@ -1182,6 +1182,9 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 .pf-step-t { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--txt); }
 .pf-step-d { grid-column: 2; grid-row: 2; margin-top: 6px; font-size: 13px; line-height: 1.6; }
 .pf-step[aria-current] .pf-step-n, .pf-step[aria-current] .pf-step-t { color: var(--lime); }
+.pf-step:hover .pf-step-t { color: var(--txt); }
+.pf-step { transition: background-color 0.2s ease; }
+.pf-step:hover { background: rgba(255, 255, 255, 0.022); }
 /* The progress line sits on the row's own hairline, so the step list is both
    the write-up and the transport: no second set of controls under the drawing. */
 .pf-step-track { position: absolute; top: -1px; left: 0; right: 0; height: 2px; border-radius: 2px; overflow: hidden; }
@@ -1228,6 +1231,30 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 .pf-lock { stroke: rgba(163, 230, 53, 0.8); }
 .pf-lock text { fill: rgba(163, 230, 53, 0.8); }
 .pf-detail, .pf-key, .pf-mini-lock { fill: none; stroke: var(--pf-ink); stroke-width: 1; }
+/* the flat figures: a front elevation in the same ink */
+.pf-solid { fill: var(--pf-front); stroke: var(--pf-ink); stroke-width: 1.2; }
+.pf-sheet { fill: rgba(255, 255, 255, 0.05); stroke: var(--pf-ink); stroke-width: 1; }
+.pf-link { stroke: rgba(255, 255, 255, 0.18); stroke-width: 1; stroke-dasharray: 3 4; }
+.pf-seal-disc { fill: #070d0a; stroke: rgba(163, 230, 53, 0.35); stroke-width: 1; }
+.pf-seal-ink { fill: none; stroke: rgba(163, 230, 53, 0.8); stroke-width: 1.1; }
+.pf-liquid { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.pf-liquid-body { fill: var(--pf-front); }
+.pf-liquid-top { fill: var(--pf-top); stroke: var(--pf-ink); stroke-width: 1; }
+.pf-glass { fill: none; stroke: var(--pf-ink); stroke-width: 1.2; }
+.pf-glass-top { fill: none; stroke: var(--pf-ink); stroke-width: 1.2; }
+.pf-gauge-track { fill: rgba(255, 255, 255, 0.025); stroke: var(--pf-ink); stroke-width: 1; }
+/* The fill is the full track scaled from its foot, so one transition covers
+   every step change without recomputing geometry. */
+.pf-gauge-fill { fill: var(--pf-top); stroke: var(--pf-ink); stroke-width: 1; transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
+.pf-coin-ring { fill: none; stroke: var(--pf-m); stroke-width: 1.2; }
+.pf-ledger-line { stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; }
+.pf-ledger-block { fill: rgba(255, 255, 255, 0.02); stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; transition: fill 0.3s ease, stroke 0.3s ease; }
+.pf-ledger-block.is-lit { fill: rgba(255, 255, 255, 0.22); stroke: rgba(255, 255, 255, 0.6); }
+.pf-ledger-t { fill: var(--txt-3); font-size: 8.5px; letter-spacing: 0.08em; }
+.pf-ledger-s { fill: var(--txt-3); font-size: 8px; letter-spacing: 0.06em; opacity: 0.7; }
+.pf-ledger.is-on .pf-ledger-s { fill: #ffffff; opacity: 1; }
+.pf-flabel { fill: var(--txt-3); font-size: 11px; letter-spacing: 0.07em; }
+.pf-flabel.pf-cage-label { fill: rgba(163, 230, 53, 0.6); font-size: 10px; }
 
 /* things in motion */
 .pf-mover { --pf-m: #ffffff; --pf-m-fill: rgba(255, 255, 255, 0.1); --pf-m-top: rgba(255, 255, 255, 0.18); transform: translate(var(--x1), var(--y1)); }
@@ -1302,6 +1329,9 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
      sized in viewBox units that survive the scale rather than ones that match
      the wide layout. */
   .pf-label, .pf-note { font-size: 15px; }
+  .pf-flabel { font-size: 15px; }
+  .pf-flabel.pf-cage-label { font-size: 13px; }
+  .pf-ledger-t, .pf-ledger-s { font-size: 13px; }
   .pf-cage-label { font-size: 13.5px; }
   .pf-mark text { font-size: 12px; }
   .pf-hud-k, .pf-hud-s { font-size: 12px; }
