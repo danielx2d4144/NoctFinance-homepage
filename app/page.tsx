@@ -38,8 +38,8 @@ const FAQ_ITEMS = [
     a: "AWS, whose Nitro hardware isolates the enclave. Horizen Labs, which operates the Vela platform. DIA, the price source. Attestation proves which code ran on genuine hardware. It does not prove the code is free of bugs, and no independent audit has been completed yet.",
   },
   {
-    q: "Is this live?",
-    a: "The contracts are deployed on Base Sepolia. The app joins Vela's testnet once the Vela team deploys it. There is no date yet, and no independent audit has been completed.",
+    q: "How do I get access?",
+    a: "NoctFinance is in its testnet phase. Join the waitlist and we will invite you as access opens, ahead of the mainnet launch.",
   },
 ];
 
