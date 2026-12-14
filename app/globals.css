@@ -971,6 +971,11 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
    cyan-to-lime gradient only on the signed seal. Everything is SVG, animated
    with CSS transforms and opacity on a shared loop. */
 .section-fit { padding-top: clamp(80px, 9vw, 120px); }
+/* The protocol section is meant to be taken in without scrolling, so its run-up
+   follows the window's height rather than its width. */
+.section-screen { padding-top: clamp(52px, 6.5vh, 92px); }
+.section-screen > h2 { margin-bottom: clamp(12px, 1.9vh, 22px); }
+.section-screen { scroll-margin-top: 90px; }
 .bd-bar { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 8px; text-align: center; }
 .bd-title { margin-bottom: 0; }
 .bd-foot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; text-align: center; }
@@ -1112,15 +1117,15 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 .pf-tabs { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
 .pf.is-enhanced .pf-tabs { display: grid; }
 .pf-tab {
-  position: relative; display: flex; align-items: center; gap: 14px;
-  min-height: 96px; padding: 20px clamp(16px, 1.8vw, 26px);
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: clamp(48px, 6.2vh, 60px); padding: 10px clamp(16px, 1.8vw, 26px);
   border: 0; background: transparent; cursor: pointer; text-align: left;
   font-family: var(--sans); color: var(--txt-2);
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 /* An inset hairline, not a full-height rule: a rule to the edges would turn
    the panel into a grid of boxes, which is not how this page divides things. */
-.pf-tab + .pf-tab::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 1px; background: var(--line); }
+.pf-tab + .pf-tab::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
 .pf-tab:hover { color: var(--txt); background: rgba(255, 255, 255, 0.03); }
 .pf-tab[aria-selected="true"] { color: var(--txt); background: radial-gradient(120% 120% at 50% 100%, rgba(163, 230, 53, 0.07), transparent 72%); }
 .pf-tab[aria-selected="true"]::after {
@@ -1129,21 +1134,20 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 }
 .pf-tab-n { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--txt-3); transition: color 0.25s ease; }
 .pf-tab[aria-selected="true"] .pf-tab-n { color: var(--lime); }
-.pf-tab-t { display: block; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600; letter-spacing: -0.03em; }
-.pf-tab-s { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; line-height: 1.35; color: var(--txt-3); }
+.pf-tab-t { display: block; font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; letter-spacing: -0.03em; }
 .pf button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; border-radius: 12px; }
 
 /* body */
 .pf-panel[hidden] { display: none; }
 .pf-panel + .pf-panel { border-top: 1px solid var(--line); }
 .pf.is-enhanced .pf-panel + .pf-panel { border-top: 0; }
-.pf-body { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(24px, 3.2vw, 48px); padding: clamp(22px, 2.4vw, 34px); }
+.pf-body { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(24px, 3.2vw, 48px); padding: clamp(18px, 2.4vh, 32px) clamp(22px, 2.4vw, 34px); }
 
 /* the stage: the one lit surface, so the drawing has somewhere to stand */
 .pf-fig { display: flex; min-width: 0; }
 .pf-stage {
   display: flex; flex: 1; flex-direction: column; min-width: 0;
-  padding: 16px 16px 0; border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px; border: 1px solid var(--line); border-radius: 18px;
   background: var(--pf-glow), linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0) 55%);
   transition: background 0.5s ease;
 }
@@ -1161,30 +1165,15 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
    and push the step rail to the foot of the stage. */
 .pf-svg { display: block; width: 100%; height: auto; margin: auto 0; overflow: visible; }
 
-/* step rail, under the drawing and inside the stage */
-.pf-stepbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; border-top: 1px solid var(--line); }
-.pf-stepbtn {
-  position: relative; padding: 15px 12px 16px 0; border: 0; background: transparent; cursor: pointer;
-  text-align: left; font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--txt-3);
-  transition: color 0.2s ease;
-}
-.pf-stepbtn:hover { color: var(--txt-2); }
-.pf-stepbtn[aria-current] { color: var(--txt); }
-.pf-stepbar-track { position: absolute; top: -1px; left: 0; right: 1px; height: 2px; border-radius: 2px; overflow: hidden; }
-.pf-stepbar-fill { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
-.pf-stepbtn.is-done .pf-stepbar-fill, .pf-stepbtn[aria-current] .pf-stepbar-fill { transform: scaleX(1); }
-.pf.is-playing .pf-stepbtn[aria-current] .pf-stepbar-fill { animation: pf-progress var(--step-ms) linear both; }
-.pf-stepbtn-n { display: block; margin-bottom: 5px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--txt-3); }
-.pf-stepbtn[aria-current] .pf-stepbtn-n { color: var(--lime); }
-
 /* the write-up, with nothing behind it but the sky */
 .pf-side { padding-top: 6px; }
 .pf-side h3 { font-size: clamp(26px, 2.7vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
-.pf-intro { max-width: 46ch; margin: 14px 0 clamp(18px, 2.2vw, 28px); color: var(--txt-2); font-size: 15px; line-height: 1.6; }
+.pf-intro { max-width: 46ch; margin: 12px 0 clamp(14px, 2vh, 26px); color: var(--txt-2); font-size: 15px; line-height: 1.6; }
 .pf-steps { list-style: none; }
 .pf-step {
+  position: relative;
   display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; align-items: start;
-  width: 100%; padding: 16px 0; border: 0; border-top: 1px solid var(--line);
+  width: 100%; padding: clamp(10px, 1.6vh, 16px) 0; border: 0; border-top: 1px solid var(--line);
   background: transparent; cursor: pointer; text-align: left;
   font-family: var(--sans); color: var(--txt-2);
 }
@@ -1193,6 +1182,12 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 .pf-step-t { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--txt); }
 .pf-step-d { grid-column: 2; grid-row: 2; margin-top: 6px; font-size: 13px; line-height: 1.6; }
 .pf-step[aria-current] .pf-step-n, .pf-step[aria-current] .pf-step-t { color: var(--lime); }
+/* The progress line sits on the row's own hairline, so the step list is both
+   the write-up and the transport: no second set of controls under the drawing. */
+.pf-step-track { position: absolute; top: -1px; left: 0; right: 0; height: 2px; border-radius: 2px; overflow: hidden; }
+.pf-step-fill { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
+.pf-step.is-done .pf-step-fill, .pf-step[aria-current] .pf-step-fill { transform: scaleX(1); }
+.pf.is-playing .pf-step[aria-current] .pf-step-fill { animation: pf-progress var(--step-ms) linear both; }
 
 /* the drawing — the page's diagram language in 2.5D: hairline solids on the
    night, a dashed lime enclave, lime for anything encrypted, white for what
@@ -1286,8 +1281,7 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
 @keyframes pf-drop { 0%, 8% { transform: translateX(var(--tx0)); } 50%, 100% { transform: translateX(var(--tx1)); } }
 
 @media (max-width: 1040px) {
-  .pf-tab { min-height: 86px; gap: 10px; }
-  .pf-tab-s { font-size: 10px; }
+  .pf-tab { gap: 10px; }
   .pf-body { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
   .pf-step-t { font-size: 14px; }
 }
@@ -1299,9 +1293,8 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
   .pf-side { padding-top: 0; }
 }
 @media (max-width: 560px) {
-  .pf-tab { min-height: 76px; padding: 16px; }
-  .pf-stage { padding: 14px 12px 0; border-radius: 14px; }
-  .pf-stepbtn { padding: 12px 8px 13px 0; font-size: 10.5px; }
+  .pf-tab { min-height: 52px; padding: 10px 14px; }
+  .pf-stage { padding: 14px 12px; border-radius: 14px; }
   .pf-side h3 { font-size: 25px; }
   .pf-intro { font-size: 14px; }
   .pf-step { grid-template-columns: 24px minmax(0, 1fr); }

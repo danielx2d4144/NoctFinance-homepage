@@ -585,7 +585,6 @@ type Step = { label: string; text: string };
 type Flow = {
   id: string;
   tab: string;
-  tabSub: string;
   fig: string;
   title: string;
   intro: string;
@@ -597,7 +596,6 @@ const FLOWS: Flow[] = [
   {
     id: "supply",
     tab: "Supply",
-    tabSub: "Lend USDC, earn interest",
     fig: "Fig. 01 / How supply works",
     title: "Supply",
     intro:
@@ -613,7 +611,6 @@ const FLOWS: Flow[] = [
   {
     id: "borrow",
     tab: "Borrow",
-    tabSub: "USDC against collateral",
     fig: "Fig. 02 / How a borrow works",
     title: "Borrow",
     intro:
@@ -632,7 +629,6 @@ const FLOWS: Flow[] = [
   {
     id: "liquidation",
     tab: "Liquidation",
-    tabSub: "Keeping the pool solvent",
     fig: "Fig. 03 / How liquidation works",
     title: "Liquidation",
     intro:
@@ -648,7 +644,6 @@ const FLOWS: Flow[] = [
   {
     id: "compliance",
     tab: "Compliance",
-    tabSub: "One account, on request",
     fig: "Fig. 04 / How a compliance reveal works",
     title: "Compliance reveal",
     intro:
@@ -746,10 +741,7 @@ export function ProtocolFigures() {
             onKeyDown={(e) => onTabKey(e, i)}
           >
             <span className="pf-tab-n">{String(i + 1).padStart(2, "0")}</span>
-            <span>
-              <span className="pf-tab-t">{fl.tab}</span>
-              <span className="pf-tab-s">{fl.tabSub}</span>
-            </span>
+            <span className="pf-tab-t">{fl.tab}</span>
           </button>
         ))}
       </div>
@@ -789,24 +781,6 @@ export function ProtocolFigures() {
                   >
                     <fl.Scene key={`${current}-${visible}`} step={current} />
                   </svg>
-                  <div className="pf-stepbar" role="group" aria-label={`${fl.title} steps`}>
-                    {fl.steps.map((st, k) => (
-                      <button
-                        key={st.label}
-                        type="button"
-                        className={`pf-stepbtn${k < current ? " is-done" : ""}`}
-                        aria-current={current === k ? "step" : undefined}
-                        onClick={() => selectStep(k)}
-                        tabIndex={enhanced ? 0 : -1}
-                      >
-                        <span className="pf-stepbar-track">
-                          <span key={`${tab}-${step}-${playing}`} className="pf-stepbar-fill" />
-                        </span>
-                        <span className="pf-stepbtn-n">{String(k + 1).padStart(2, "0")}</span>
-                        {st.label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
               </div>
 
@@ -818,11 +792,14 @@ export function ProtocolFigures() {
                     <li key={st.label}>
                       <button
                         type="button"
-                        className="pf-step"
+                        className={`pf-step${k < current ? " is-done" : ""}`}
                         aria-current={current === k ? "step" : undefined}
                         onClick={() => selectStep(k)}
                         tabIndex={enhanced ? 0 : -1}
                       >
+                        <span className="pf-step-track">
+                          <span key={`${tab}-${step}-${playing}`} className="pf-step-fill" />
+                        </span>
                         <span className="pf-step-n">{String(k + 1).padStart(2, "0")}</span>
                         <span className="pf-step-t">{st.label}</span>
                         <span className="pf-step-d">{st.text}</span>
