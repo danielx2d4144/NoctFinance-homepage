@@ -581,8 +581,7 @@ function ComplianceScene({ step }: { step: number }) {
 
 /* ---------- content ---------- */
 
-type Vis = "public" | "private" | "offchain";
-type Step = { label: string; text: string; vis: Vis; note: string };
+type Step = { label: string; text: string };
 type Flow = {
   id: string;
   tab: string;
@@ -594,8 +593,6 @@ type Flow = {
   Scene: (p: { step: number }) => ReactNode;
 };
 
-const VIS_LABEL: Record<Vis, string> = { public: "On-chain", private: "Private", offchain: "Off-chain" };
-
 const FLOWS: Flow[] = [
   {
     id: "supply",
@@ -606,10 +603,10 @@ const FLOWS: Flow[] = [
     intro:
       "Lend USDC to the pool and earn interest from borrowers. Your balance and earnings are kept inside the enclave, not on-chain.",
     steps: [
-      { label: "Deposit", text: "Your wallet sends USDC to Vela's custody contract on Base.", vis: "public", note: "Visible: token, amount, your address" },
-      { label: "Supply", text: "An encrypted request turns that cash into supplier shares in the pool.", vis: "private", note: "Visible: only that a request was made" },
-      { label: "Earn", text: "Borrowers pay interest into the pool, so each share is worth more over time.", vis: "private", note: "Visible: nothing about your balance" },
-      { label: "Withdraw", text: "The enclave checks your request and signs it. Custody sends USDC to your wallet.", vis: "public", note: "Visible: token, amount, recipient" },
+      { label: "Deposit", text: "Your wallet sends USDC to Vela's custody contract on Base." },
+      { label: "Supply", text: "An encrypted request turns that cash into supplier shares in the pool." },
+      { label: "Earn", text: "Borrowers pay interest into the pool, so each share is worth more over time." },
+      { label: "Withdraw", text: "The enclave checks your request and signs it. Custody sends USDC to your wallet." },
     ],
     Scene: SupplyScene,
   },
@@ -622,15 +619,13 @@ const FLOWS: Flow[] = [
     intro:
       "Borrow USDC against the ETH, ZEN or USDC you've deposited. The enclave checks your position privately, and a refused request looks the same as an approved one.",
     steps: [
-      { label: "Request", text: "Your device sends an encrypted borrow request.", vis: "private", note: "Visible: a request with the same label as every risk check" },
-      { label: "Price", text: "DIA oracle prices are delivered to the enclave.", vis: "public", note: "Visible: the prices, which are public anyway" },
+      { label: "Request", text: "Your device sends an encrypted borrow request." },
+      { label: "Price", text: "DIA oracle prices are delivered to the enclave." },
       {
         label: "Check",
         text: "Each asset counts at part of its value: 80% for ETH, 75% for ZEN, 90% for USDC. That total must cover your debt.",
-        vis: "private",
-        note: "Visible: nothing about your position",
       },
-      { label: "Receive", text: "The USDC lands in your private cash. Moving it to your wallet is a public withdrawal.", vis: "private", note: "Visible: only when you withdraw" },
+      { label: "Receive", text: "The USDC lands in your private cash. Moving it to your wallet is a public withdrawal." },
     ],
     Scene: BorrowScene,
   },
@@ -643,10 +638,10 @@ const FLOWS: Flow[] = [
     intro:
       "When a position's debt outgrows its collateral, a liquidator repays part of the debt and receives collateral at a discount. The borrower is never named.",
     steps: [
-      { label: "Price drops", text: "A new oracle price pushes the position over its liquidation line.", vis: "private", note: "Visible: the price, not the position" },
-      { label: "Discover", text: "The enclave finds unhealthy positions and prepares a liquidation. Healthy ones can't be targeted.", vis: "private", note: "Visible: requests labelled like every risk check" },
-      { label: "Repay", text: "The liquidator repays up to half of the debt, in USDC already held inside Vela.", vis: "private", note: "Visible: no amounts" },
-      { label: "Seize", text: "The liquidator receives that value in collateral, plus a 5% bonus (10% for ZEN).", vis: "public", note: "Visible: that a liquidation happened; its size can be estimated" },
+      { label: "Price drops", text: "A new oracle price pushes the position over its liquidation line." },
+      { label: "Discover", text: "The enclave finds unhealthy positions and prepares a liquidation. Healthy ones can't be targeted." },
+      { label: "Repay", text: "The liquidator repays up to half of the debt, in USDC already held inside Vela." },
+      { label: "Seize", text: "The liquidator receives that value in collateral, plus a 5% bonus (10% for ZEN)." },
     ],
     Scene: LiquidationScene,
   },
@@ -659,10 +654,10 @@ const FLOWS: Flow[] = [
     intro:
       "An approved authority can request a read-only report on one named account. The report goes only to that authority and is never published.",
     steps: [
-      { label: "Approve", text: "The authority is registered on Base and allowlisted by NoctFinance, with an expiry date.", vis: "public", note: "Visible: the list of approved authorities" },
-      { label: "Request", text: "The authority submits an encrypted request for one account. Access and expiry are checked.", vis: "public", note: "Visible: that a report request was made, not its contents" },
-      { label: "Report", text: "The enclave builds a read-only report on that account only: balances, debt and collateral.", vis: "private", note: "Every other account stays sealed" },
-      { label: "Deliver", text: "The authority retrieves the encrypted report and decrypts it locally. The report never goes on-chain.", vis: "offchain", note: "Visible: a report was generated, never the report itself" },
+      { label: "Approve", text: "The authority is registered on Base and allowlisted by NoctFinance, with an expiry date." },
+      { label: "Request", text: "The authority submits an encrypted request for one account. Access and expiry are checked." },
+      { label: "Report", text: "The enclave builds a read-only report on that account only: balances, debt and collateral." },
+      { label: "Deliver", text: "The authority retrieves the encrypted report and decrypts it locally. The report never goes on-chain." },
     ],
     Scene: ComplianceScene,
   },
@@ -829,13 +824,8 @@ export function ProtocolFigures() {
                         tabIndex={enhanced ? 0 : -1}
                       >
                         <span className="pf-step-n">{String(k + 1).padStart(2, "0")}</span>
-                        <span className="pf-step-t">
-                          {st.label}
-                          <span className={`pf-chip pf-chip-${st.vis}`}>{VIS_LABEL[st.vis]}</span>
-                        </span>
+                        <span className="pf-step-t">{st.label}</span>
                         <span className="pf-step-d">{st.text}</span>
-                        <span className="pf-step-v">{st.note}</span>
-                        <span className="pf-step-go" aria-hidden="true" />
                       </button>
                     </li>
                   ))}
