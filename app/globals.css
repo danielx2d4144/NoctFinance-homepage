@@ -971,6 +971,15 @@ button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shado
    cyan-to-lime gradient only on the signed seal. Everything is SVG, animated
    with CSS transforms and opacity on a shared loop. */
 .section-fit { padding-top: clamp(80px, 9vw, 120px); }
+/* A section that is scaled to fit the window: the wrapper keeps the scaled
+   height so the page below it does not gain a gap, and the nav link lands the
+   top of the section clear of the sticky header. */
+.fit { overflow: visible; }
+.fit-in { transform-origin: top center; transition: transform 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .fit-in { transition: none; } }
+/* The run-up above the heading is empty space, so an anchor jump should land
+   the heading itself clear of the sticky header, not the top of the padding. */
+#how { scroll-margin-top: calc(92px - clamp(80px, 9vw, 120px)); }
 .bd-bar { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 8px; text-align: center; }
 .bd-title { margin-bottom: 0; }
 .bd-foot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; text-align: center; }
