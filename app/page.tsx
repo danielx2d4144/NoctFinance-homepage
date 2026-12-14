@@ -240,7 +240,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section section-screen" id="how">
+        <section className="section section-fit" id="how">
           <h2 className="reveal">How NoctFinance works.</h2>
           <div className="reveal"><ProtocolFigures /></div>
         </section>
