@@ -3,7 +3,6 @@ import { GlassPointer } from "./glass-pointer";
 import { BrandWordmark } from "./brand-wordmark";
 import { SiteFooter } from "./site-footer";
 import { ProtocolFigures } from "./protocol-figures";
-import { FitToScreen } from "./fit-to-screen";
 import { BoundaryDiagram } from "./boundary-diagram";
 import { PartnersSection } from "./partners-section";
 import { BlogSection } from "./blog-section";
@@ -242,10 +241,8 @@ export default function Home() {
         </section>
 
         <section className="section section-fit" id="how">
-          <FitToScreen>
-            <h2 className="reveal">How NoctFinance works.</h2>
-            <div className="reveal"><ProtocolFigures /></div>
-          </FitToScreen>
+          <h2 className="reveal">How NoctFinance works.</h2>
+          <div className="reveal"><ProtocolFigures /></div>
         </section>
 
         <PartnersSection />
