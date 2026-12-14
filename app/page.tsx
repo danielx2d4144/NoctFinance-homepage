@@ -121,10 +121,9 @@ export default function Home() {
           <h1 className="reveal">
             <span className="hero-line">
               The{" "}
-              <span className="decrypt" id="decrypt" data-text="private,">
-                private,
-              </span>{" "}
-              compliant
+              <span className="decrypt" id="decrypt" data-text="private, compliant">
+                private, compliant
+              </span>
             </span>
             <span className="hero-line">market for capital</span>
           </h1>

@@ -374,7 +374,7 @@ h1 {
 .hero-line { display: block; }
 .decrypt { white-space: nowrap; }
 .sub { color: var(--txt-2); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; max-width: 580px; margin-top: 32px; }
-.hero .sub { margin: 24px auto 0; }
+.hero .sub { margin: 24px auto 0; max-width: 800px; }
 .cta-row { display: flex; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
 .hero .cta-row { justify-content: center; margin-top: 28px; }
 .cta-row.center { justify-content: center; }
