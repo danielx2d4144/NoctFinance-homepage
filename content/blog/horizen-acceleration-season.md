@@ -3,7 +3,7 @@ title: "NoctFinance in the Horizen Acceleration Season: Six Weeks That Changed O
 slug: horizen-acceleration-season
 tag: ECOSYSTEM
 excerpt: "On 4 September 2026, NoctFinance announced it had been selected for the Horizen Acceleration Season, posting: \"Excited to announce that @Noct_finance has been selected for the @horizenglobal Acceleration Season with @crecimientoar! Over the next 6 weeks, we'll be heads down building.\""
-order: 2
+order: 3
 featured: true
 coverImage: /blog/horizen-acceleration-season.webp
 ---

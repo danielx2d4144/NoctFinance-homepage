@@ -3,7 +3,7 @@ title: "Welcoming Opinder Preet Singh (OP) as Chief Advisor to NoctFinance"
 slug: op-chief-advisor
 tag: ANNOUNCEMENT
 excerpt: "NoctFinance is pleased to welcome Opinder Preet Singh — known to most of the ecosystem simply as OP — as Chief Advisor."
-order: 1
+order: 2
 featured: true
 coverImage: /blog/op-chief-advisor.webp
 ---
