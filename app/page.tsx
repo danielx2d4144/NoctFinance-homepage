@@ -2,7 +2,7 @@ import { Interactions } from "./interactions";
 import { GlassPointer } from "./glass-pointer";
 import { BrandWordmark } from "./brand-wordmark";
 import { SiteFooter } from "./site-footer";
-import { LoanScenes } from "./loan-scenes";
+import { ProtocolFigures } from "./protocol-figures";
 import { BoundaryDiagram } from "./boundary-diagram";
 import { PartnersSection } from "./partners-section";
 import { BlogSection } from "./blog-section";
@@ -240,9 +240,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* how it works — one loan, five animated scenes; fits a single screen */}
         <section className="section section-fit" id="how">
-          <LoanScenes title="Follow one loan." />
+          <h2 className="reveal">How NoctFinance works.</h2>
+          <div className="reveal"><ProtocolFigures /></div>
         </section>
 
         <PartnersSection />
