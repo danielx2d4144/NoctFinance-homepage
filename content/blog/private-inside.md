@@ -5,6 +5,7 @@ tag: EXPLAINER
 excerpt: "Public lending markets put your whole position on display. Anyone with your wallet address can look up what you supplied, what you owe, and how close you are to liquidation."
 order: 4
 featured: false
+coverImage: /blog/private-inside.webp
 ---
 
 Public lending markets put your whole position on display. Anyone with your wallet address can look up what you supplied, what you owe, and how close you are to liquidation.

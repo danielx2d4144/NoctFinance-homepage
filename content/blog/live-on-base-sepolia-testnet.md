@@ -5,6 +5,7 @@ tag: PRODUCT
 excerpt: "NoctFinance has reached its first public milestone: our contracts are deployed and verified on Base Sepolia, the testnet where the protocol will first run in the open."
 order: 3
 featured: true
+coverImage: /blog/live-on-base-sepolia-testnet.webp
 ---
 
 NoctFinance has reached its first public milestone: our contracts are deployed and verified on Base Sepolia, the testnet where the protocol will first run in the open.

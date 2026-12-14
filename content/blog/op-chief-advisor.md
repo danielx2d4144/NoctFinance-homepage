@@ -5,6 +5,7 @@ tag: ANNOUNCEMENT
 excerpt: "NoctFinance is pleased to welcome Opinder Preet Singh — known to most of the ecosystem simply as OP — as Chief Advisor."
 order: 1
 featured: true
+coverImage: /blog/op-chief-advisor.webp
 ---
 
 NoctFinance is pleased to welcome Opinder Preet Singh — known to most of the ecosystem simply as OP — as Chief Advisor.

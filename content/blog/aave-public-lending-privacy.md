@@ -5,6 +5,7 @@ tag: EXPLAINER
 excerpt: "Why the next challenge for onchain lending is not less verification. It is less unnecessary exposure."
 order: 5
 featured: false
+coverImage: /blog/aave-public-lending-privacy.webp
 ---
 
 Why the next challenge for onchain lending is not less verification. It is less unnecessary exposure.
